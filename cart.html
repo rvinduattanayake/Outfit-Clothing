@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Store</title>
+  <link href="css/styles.css" rel="stylesheet" type="text/css">	
+
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+  <span class="main">Outfit</span>
+  <span class="sub">Clothing</span>
+</div>
+    
+    <ul class="nav-links" id="navLinks">
+	  <li><a href="index.html">Home</a></li>	
+      <li><a href="men.html">Men</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="kids.html">Kids</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+
+    <div class="right-section">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fa fa-search"></i>
+      </div>
+      <a href="login.html"><i class="fa fa-user"></i></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+    </div>
+
+    <i class="fa fa-bars menu-icon" id="menuIcon"></i>
+  </nav>
+
+  <script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+
+    menuIcon.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+	
+  <!------cart items details------>
+	
+<div class="small-container cart-page">
+  <table id="cart-table">
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Subtotal</th>
+    </tr>
+  </table>
+
+  <div id="total"></div>
+</div>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const table = document.getElementById("cart-table");
+  let total = 0;
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>
+        <div class="cart-info">
+          <img src="${item.image}" width="80px">
+          <div>
+            <p>${item.name}</p>
+            <small>Price: Rs.${item.price}</small><br>
+            <a href="#" class="remove-item" data-name="${item.name}">Remove</a>
+          </div>
+        </div>
+      </td>
+      <td><input type="number" value="${item.quantity}" min="1" class="qty" data-name="${item.name}"></td>
+      <td>Rs.${subtotal}</td>
+    `;
+    table.appendChild(row);
+  });
+
+  document.getElementById("total").innerHTML = `<h3>Total: Rs.${total}</h3>`;
+</script>
+<script>
+// Handle remove button
+document.querySelectorAll(".remove-item").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.preventDefault();
+    const name = btn.getAttribute("data-name");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart = cart.filter(item => item.name !== name);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+  });
+});
+
+// Handle quantity change
+document.querySelectorAll(".qty").forEach(input => {
+  input.addEventListener("change", () => {
+    const name = input.getAttribute("data-name");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const item = cart.find(i => i.name === name);
+    item.quantity = parseInt(input.value);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+  });
+});
+</script>
+
+	<!--  Footer section -->
+
+ <footer class="footer">
+    <div class="footer-container">
+      <!-- Column 1: Social Media -->
+      <div class="footer-column">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: App Stores -->
+      <div class="footer-column">
+        <h3>Get Our App</h3>
+        <div class="app-icons">
+          <a href="#"><i class="fab fa-google-play"></i> Play Store</a><br>
+          <a href="#"><i class="fab fa-apple"></i> App Store</a>
+        </div>
+      </div>
+
+      <!-- Column 3: Useful Links -->
+      <div class="footer-column">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Payment Options -->
+      <div class="footer-column">
+        <h3>Payment Options</h3>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fab fa-cc-amex"></i>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2025 Outfit Clothing | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

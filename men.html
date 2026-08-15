@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Store</title>
+  <link href="css/styles.css" rel="stylesheet" type="text/css">	
+
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+  <span class="main">Outfit</span>
+  <span class="sub">Clothing</span>
+  </div>
+    
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>	
+      <li><a href="men.html">Men</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="kids.html">Kids</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+
+    <div class="right-section">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fa fa-search"></i>
+      </div>
+      <a href="login.html"><i class="fa fa-user"></i></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+    </div>
+
+    <i class="fa fa-bars menu-icon" id="menuIcon"></i>
+  </nav>
+
+  <script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+
+    menuIcon.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+ <!-- Product Section -->
+<div class="small-container">
+
+  <!-- Title and Sorting -->
+  <div class="row row-2">
+    <h2>Men</h2>
+    <select>
+      <option>Default Sorting</option>
+      <option>Sort by Price</option>
+      <option>Sort by Popularity</option>
+      <option>Sort by Rating</option>
+      <option>Sort by Sale</option>
+    </select>
+  </div>
+
+	<!-- Product Section -->
+<div class="small-container">
+  <div class="row">
+    <!-- Product 1 -->
+    <div class="col-4">
+      <img src="images/carnage5.webp" alt="Textured Shirt">
+      <h4>Textured Shirt</h4>
+      <p>Colour: Ash</p>
+      <p>Material: Linen</p>
+      <div class="rating">★★★★★</div>
+      <p>Rs.2500.00</p>
+      <a href="productDetails.html" class="btn">View Details</a>
+      <button class="add-cart-btn" 
+        data-name="Textured Shirt" 
+        data-price="2500" 
+        data-image="images/carnage5.webp">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-4">
+      <img src="images/images.jpg" alt="Mens' Denim">
+      <h4>Mens' Denim</h4>
+      <p>Colour: Dark Blue</p>
+      <p>Material: Cotton</p>
+      <div class="rating">★★★★★</div>
+      <p>Rs.2700.00</p>
+      <button class="add-cart-btn" 
+        data-name="Mens' Denim" 
+        data-price="2700" 
+        data-image="images/images.jpg">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-4">
+      <img src="images/watch.jpg" alt="Leather Watch">
+      <h4>Leather Watch</h4>
+      <p>Colour: Brown</p>
+      <p>Material: Leather and Stainless Steel</p>
+      <div class="rating">★★★★★</div>
+      <p>Rs.5500.00</p>
+      <button class="add-cart-btn" 
+        data-name="Leather Watch" 
+        data-price="5500" 
+        data-image="images/watch.jpg">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-4">
+      <img src="images/gymshoe.jpg" alt="Gym Shoes">
+      <h4>Gym Shoes</h4>
+      <p>Colour: White</p>
+      <p>Material: Synthetic Leather</p>
+      <div class="rating">★★★★☆</div>
+      <p>Rs.5200.00</p>
+      <button class="add-cart-btn" 
+        data-name="Gym Shoes" 
+        data-price="5200" 
+        data-image="images/gymshoe.jpg">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Second Row of Products -->
+<div class="small-container">
+  <div class="row">
+    <!-- Product 5 -->
+    <div class="col-4">
+      <img src="images/chinos.webp" alt="Mens' Chino Shorts">
+      <h4>Mens' Chino Shorts</h4>
+      <p>Colour: Beige</p>
+      <p>Material: Cotton</p>
+      <div class="rating">★★★★☆</div>
+      <p>Rs.2500.00</p>
+      <button class="add-cart-btn" 
+        data-name="Mens' Chino Shorts" 
+        data-price="2500" 
+        data-image="images/chinos.webp">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="col-4">
+      <img src="images/ws1.webp" alt="Men's Shirt">
+      <h4>Men's Shirt</h4>
+      <p>Colour: Pure White</p>
+      <p>Material: Cotton</p>
+      <div class="rating">★★★★★</div>
+      <p>Rs.3750.00</p>
+      <a href="productDetails2.html" class="btn">View Details</a>
+      <button class="add-cart-btn" 
+        data-name="Men's Shirt" 
+        data-price="3750" 
+        data-image="images/ws1.webp">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="col-4">
+      <img src="images/skinny.webp" alt="Men's Skinny">
+      <h4>Men's Skinny</h4>
+      <p>Colour: Black</p>
+      <p>Material: Cotton</p>
+      <div class="rating">★★★★☆</div>
+      <p>Rs.2600.00</p>
+      <button class="add-cart-btn" 
+        data-name="Men's Skinny" 
+        data-price="2600" 
+        data-image="images/skinny.webp">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="col-4">
+      <img src="images/skinny.webp" alt="Men's Skinny">
+      <h4>Men's Skinny</h4>
+      <p>Colour: Black</p>
+      <p>Material: Cotton</p>
+      <div class="rating">★★★★☆</div>
+      <p>Rs.2600.00</p>
+      <button class="add-cart-btn" 
+        data-name="Men's Skinny" 
+        data-price="2600" 
+        data-image="images/skinny.webp">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+<div class="page-btn">
+  <span>1</span>
+  <span>2</span>
+  <span>3</span>
+  <span>4</span>
+  <span>&#8594;</span>
+</div>
+	</div>
+	
+<!---js for add to cart---->
+	<script>
+  const buttons = document.querySelectorAll(".add-cart-btn");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const name = button.getAttribute("data-name");
+      const price = parseFloat(button.getAttribute("data-price"));
+      const image = button.getAttribute("data-image");
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // Check if product already exists
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>	
+
+	<!--  Footer section -->
+
+ <footer class="footer">
+    <div class="footer-container">
+      <!-- Column 1: Social Media -->
+      <div class="footer-column">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: App Stores -->
+      <div class="footer-column">
+        <h3>Get Our App</h3>
+        <div class="app-icons">
+          <a href="#"><i class="fab fa-google-play"></i> Play Store</a><br>
+          <a href="#"><i class="fab fa-apple"></i> App Store</a>
+        </div>
+      </div>
+
+      <!-- Column 3: Useful Links -->
+      <div class="footer-column">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Payment Options -->
+      <div class="footer-column">
+        <h3>Payment Options</h3>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fab fa-cc-amex"></i>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2025 Outfit Clothing | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

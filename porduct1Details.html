@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Store</title>
+  <link href="css/styles.css" rel="stylesheet" type="text/css">	
+
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Outfit Clothing</div>
+    
+    <ul class="nav-links" id="navLinks">
+	  <li><a href="index.html">Home</a></li>	
+      <li><a href="men.html">Men</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="kids.html">Kids</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+
+    <div class="right-section">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fa fa-search"></i>
+      </div>
+      <a href="login.html"><i class="fa fa-user"></i></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+    </div>
+
+    <i class="fa fa-bars menu-icon" id="menuIcon"></i>
+  </nav>
+
+  <script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+
+    menuIcon.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+	
+ 	<!-----single product details----->
+	  <div class ="small-container single-products">
+		<div class="row">
+			<div class="col-2">
+				<img src="images/carnage5.webp" alt="product1" width="100%" id="ProductImg">
+				
+				<div class="small-img-row">
+					<div class="small-img-col">
+						<img src="images/cranage1.webp" alt="" width="100%" class="small-img">
+				    </div>
+					<div class="small-img-col">
+						<img src="images/carnage2.jpg" alt="" width="100%" class="small-img">
+				    </div>
+					<div class="small-img-col">
+						<img src="images/carnage3.webp" alt="" width="100%" class="small-img">
+				    </div>
+					<div class="small-img-col">
+						<img src="images/cranage4.webp" alt="" width="100%" class="small-img">
+				    </div>
+			    </div>		
+	  </div>
+			<div class="col-2">
+				<p>Home / T-shirt</p>
+				<h1> Textured Shirt</h1>
+			    <h4>Rs.2500</h4>
+				<select>
+					<option>Select Size</option>
+					<option>XXL </option>
+					<option> XL</option>
+					<option> L</option>
+					<option>Medium</option>
+					<option>Small </option>
+				</select>
+				<input type="number" value="1">
+				<button class="add-cart-btn" 
+        data-name="Textured Shirt" 
+        data-price="2500" 
+        data-image="images/carnage5.webp">
+        Add to Cart
+      </button>
+				<h3>Product Details</h3>
+				<br>
+				<p>A refined ash shirt with a subtle textured finish and it is soft, breathable, and effortlessly stylish.. Perfect for both casual outings and smart occasions. </p>
+	    </div>
+	</div>
+</div>
+	
+<!---- js for product gallery----->
+	<script>
+		var productImg= document.getElementById("ProductImg");
+		var SmallImg=document.getElementsByClassName("small-img");
+		SmallImg[0].onclick=function(){
+			ProductImg.src=SmallImg[0].src;	
+		}
+		SmallImg[1].onclick=function(){
+			ProductImg.src=SmallImg[1].src;	
+		}
+		SmallImg[2].onclick=function(){
+			ProductImg.src=SmallImg[2].src;	
+		}
+		SmallImg[3].onclick=function(){
+			ProductImg.src=SmallImg[3].src;	
+		}
+		
+	</script>
+	
+ <!---js for add to cart---->
+	<script>
+  const buttons = document.querySelectorAll(".add-cart-btn");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const name = button.getAttribute("data-name");
+      const price = parseFloat(button.getAttribute("data-price"));
+      const image = button.getAttribute("data-image");
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // Check if product already exists
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+</body>
+</html>

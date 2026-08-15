@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Store</title>
+  <link href="css/styles.css" rel="stylesheet" type="text/css">	
+
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+  <span class="main">Outfit</span>
+  <span class="sub">Clothing</span>
+</div>
+    
+    <ul class="nav-links" id="navLinks">
+	  <li><a href="index.html">Home</a></li>	
+      <li><a href="men.html">Men</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="kids.html">Kids</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+
+    <div class="right-section">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fa fa-search"></i>
+      </div>
+      <a href="login.php"><i class="fa fa-user"></i></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+    </div>
+
+    <i class="fa fa-bars menu-icon" id="menuIcon"></i>
+  </nav>
+
+  <script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+
+    menuIcon.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+  	<!-----single product details----->
+	  <div class ="small-container single-products">
+		<div class="row">
+			<div class="col-2">
+				<img src="images/ws1.webp" alt="product1" width="100%" id="ProductImg">
+				
+				<div class="small-img-row">
+					<div class="small-img-col">
+						<img src="images/ws2.jpg" alt="" width="100%" class="small-img">
+				    </div>
+					<div class="small-img-col">
+						<img src="images/ws3.webp" alt="" width="100%" class="small-img">
+				    </div>
+					<div class="small-img-col">
+						<img src="images/ws4.webp" alt="" width="100%" class="small-img">
+				    </div>
+					<div class="small-img-col">
+						<img src="images/ws5.webp" alt="" width="100%" class="small-img">
+				    </div>
+			    </div>		
+	  </div>
+			<div class="col-2">
+				<p>Home / White-shirt</p>
+				<h1> White Shirt</h1>
+			    <h4>Rs.3750</h4>
+				<select>
+					<option>Select Size</option>
+					<option>XXL </option>
+					<option> XL</option>
+					<option> L</option>
+					<option>Medium</option>
+					<option>Small </option>
+				</select>
+				<input type="number" value="1">
+				<button class="add-cart-btn" 
+        data-name="Men's Shirt" 
+        data-price="3750" 
+        data-image="images/ws1.webp">
+        Add to Cart
+      </button>
+				<h3>Product Details</h3>
+				<br>
+				<p>White Classic Cotton Shirt – A timeless wardrobe essential made from premium cotton for all-day comfort and breathability. Perfect for both formal and casual occasions, this crisp white shirt offers a clean, polished look that never goes out of style. </p>
+	    </div>
+	</div>
+</div>
+
+<!---- js for product gallery----->
+	<script>
+		var productImg= document.getElementById("ProductImg");
+		var SmallImg=document.getElementsByClassName("small-img");
+		SmallImg[0].onclick=function(){
+			ProductImg.src=SmallImg[0].src;	
+		}
+		SmallImg[1].onclick=function(){
+			ProductImg.src=SmallImg[1].src;	
+		}
+		SmallImg[2].onclick=function(){
+			ProductImg.src=SmallImg[2].src;	
+		}
+		SmallImg[3].onclick=function(){
+			ProductImg.src=SmallImg[3].src;	
+		}
+		
+	</script>
+	<!---js for add to cart---->
+	<script>
+  const buttons = document.querySelectorAll(".add-cart-btn");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const name = button.getAttribute("data-name");
+      const price = parseFloat(button.getAttribute("data-price"));
+      const image = button.getAttribute("data-image");
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // Check if product already exists
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+
+<!--  Footer section -->
+
+ <footer class="footer">
+    <div class="footer-container">
+      <!-- Column 1: Social Media -->
+      <div class="footer-column">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: App Stores -->
+      <div class="footer-column">
+        <h3>Get Our App</h3>
+        <div class="app-icons">
+          <a href="#"><i class="fab fa-google-play"></i> Play Store</a><br>
+          <a href="#"><i class="fab fa-apple"></i> App Store</a>
+        </div>
+      </div>
+
+      <!-- Column 3: Useful Links -->
+      <div class="footer-column">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Payment Options -->
+      <div class="footer-column">
+        <h3>Payment Options</h3>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fab fa-cc-amex"></i>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2025 Outfit Clothing | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
