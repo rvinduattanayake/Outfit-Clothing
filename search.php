@@ -8,7 +8,7 @@ session_start();
 <head>
   <meta charset="UTF-8">
   <title>Search Results</title>
-  <link href="css/styles.css?v=5" rel="stylesheet" type="text/css">
+  <link href="css/styles.css?v=6" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
@@ -178,7 +178,7 @@ session_start();
       font-weight: 600;
     }
   </style>
-  <script src="js/site.js?v=5"></script>
+  <script src="js/site.js?v=6"></script>
 </head>
 
 <body>
@@ -337,7 +337,7 @@ $totalFound = count($results) + count($offerResults);
 
 <!--  Footer section -->
 
- <footer class="footer">
+ <footer class="footer" id="footer">
     <div class="footer-container">
       <!-- Column 1: Social Media -->
       <div class="footer-column">
@@ -364,9 +364,9 @@ $totalFound = count($results) + count($offerResults);
         <h3>Useful Links</h3>
         <ul>
           <li><a href="ask_question.php">FAQs</a></li>
-          <li><a href="#">Return Policy</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="return_policy.html">Return Policy</a></li>
+          <li><a href="privacy_pol.html">Privacy Policy</a></li>
+          <li><a href="contactus.php">Contact Us</a></li>
         </ul>
       </div>
 

@@ -55,6 +55,24 @@
       }
     }
 
+    /* "Back" links on footer pages (FAQ, Contact Us, policies) return to the
+       footer of the shop page the user came from. Each page with a footer
+       remembers itself; links marked data-back-to-footer go back there. */
+    var FOOTER_KEY = "outfit-footer-page";
+    if (document.getElementById("footer")) {
+      try { sessionStorage.setItem(FOOTER_KEY, location.pathname + location.search); } catch (e) { /* storage blocked */ }
+    }
+    var backLinks = document.querySelectorAll("[data-back-to-footer]");
+    if (backLinks.length) {
+      var lastPage = null;
+      try { lastPage = sessionStorage.getItem(FOOTER_KEY); } catch (e) { /* storage blocked */ }
+      // Only same-site paths: never follow a stored value that looks like another origin
+      if (!lastPage || lastPage.charAt(0) !== "/" || lastPage.charAt(1) === "/") lastPage = null;
+      for (var i = 0; i < backLinks.length; i++) {
+        backLinks[i].href = (lastPage || backLinks[i].getAttribute("href").split("#")[0]) + "#footer";
+      }
+    }
+
     // The rest (back-to-top, search, nav scroll state) is for the main shop pages
     if (!nav) return;
 

@@ -112,6 +112,16 @@ header h1{
   box-shadow:0 12px 25px rgba(0,0,0,0.12);
 }
 
+a.card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+
+.card h3 i{
+  margin-right:6px;
+}
+
 .card h3{
   font-size:20px;
   margin-bottom:10px;
@@ -125,8 +135,8 @@ header h1{
 }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link href="css/admin-theme.css?v=5" rel="stylesheet" type="text/css">
-<script src="js/site.js?v=5"></script>
+<link href="css/admin-theme.css?v=6" rel="stylesheet" type="text/css">
+<script src="js/site.js?v=6"></script>
 </head>
 
 <body>
@@ -140,6 +150,7 @@ header h1{
     <li><a href="product_crud.php">Product Management</a></li>
     <li><a href="admin_orders.php">Order Management</a></li>
     <li><a href="faq.php">FAQ Management</a></li>
+    <li><a href="admin_messages.php">Customer Messages</a></li>
     <li><a href="login.php">Logout</a></li>
   </ul>
 </div>
@@ -152,25 +163,30 @@ header h1{
   </header>
 
   <div class="card-container">
-    <div class="card">
-      <h3>User Management</h3>
+    <a class="card" href="user_display.php">
+      <h3><i class="fa fa-users"></i>User Management</h3>
       <p>Manage admins, registered users, and customers efficiently.</p>
-    </div>
+    </a>
 
-    <div class="card">
-      <h3>Product Management</h3>
+    <a class="card" href="product_crud.php">
+      <h3><i class="fa fa-shirt"></i>Product Management</h3>
       <p>Add, update, and organize clothing products & categories.</p>
-    </div>
+    </a>
 
-    <div class="card">
-      <h3>Order Management</h3>
+    <a class="card" href="admin_orders.php">
+      <h3><i class="fa fa-box"></i>Order Management</h3>
       <p>View orders, track status, and manage deliveries.</p>
-    </div>
+    </a>
 
-    <div class="card">
-      <h3>FAQ Management</h3>
+    <a class="card" href="faq.php">
+      <h3><i class="fa fa-circle-question"></i>FAQ Management</h3>
       <p>Review and publish customer questions & answers.</p>
-    </div>
+    </a>
+
+    <a class="card" href="admin_messages.php">
+      <h3><i class="fa fa-envelope"></i>Customer Messages</h3>
+      <p>Read messages sent from the Contact Us page and reply to customers.</p>
+    </a>
   </div>
 </div>
 

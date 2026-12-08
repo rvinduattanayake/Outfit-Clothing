@@ -1,0 +1,154 @@
+/* Dark mode for the footer information pages: Privacy Policy, Return Policy
+   and Contact Us. These pages have no nav bar, so js/site.js adds a floating
+   toggle. The theme itself is set by site.js via <html data-theme>. */
+
+.theme-toggle-floating {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1000;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle-floating:hover {
+  background: #fff;
+  color: #6a0dad;
+}
+
+/* Back button at the top of the purple header */
+.top-back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.15);
+  transition: background 0.3s, color 0.3s;
+}
+
+.top-back:hover {
+  background: #fff;
+  color: #6a0dad;
+}
+
+.privacy-header,
+.contact-header {
+  position: relative;
+}
+
+/* ---------- Dark theme ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: #121212;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] .privacy-header,
+html[data-theme="dark"] .contact-header {
+  background: linear-gradient(135deg, #3b0764, #5b2185);
+}
+
+html[data-theme="dark"] .privacy-container,
+html[data-theme="dark"] .contact-container {
+  background: #1e1e1e;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .privacy-container h2,
+html[data-theme="dark"] .contact-info h2,
+html[data-theme="dark"] .info-item i {
+  color: #b98cf0;
+}
+
+html[data-theme="dark"] .privacy-container p,
+html[data-theme="dark"] .privacy-container li {
+  color: #d4d4d8;
+}
+
+html[data-theme="dark"] .updated {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .policy-table th {
+  background: #2a2138;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] .policy-table td {
+  border-color: #2e2e2e;
+}
+
+html[data-theme="dark"] .policy-note {
+  background: #2a2138;
+}
+
+/* Contact Us */
+html[data-theme="dark"] .contact-info {
+  background: #241b30;
+}
+
+html[data-theme="dark"] .contact-form h2 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group textarea {
+  background: #262626;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+html[data-theme="dark"] .form-group input::placeholder,
+html[data-theme="dark"] .form-group textarea::placeholder {
+  color: #8a8a93;
+}
+
+html[data-theme="dark"] .sending-as {
+  background: #2a2138;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] .sending-as span,
+html[data-theme="dark"] .login-hint {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .login-hint a,
+html[data-theme="dark"] .sent-note a {
+  color: #b98cf0;
+}
+
+html[data-theme="dark"] .sent-note {
+  background: #12301f;
+  color: #6ee7a0;
+}
+
+html[data-theme="dark"] .theme-toggle-floating:hover,
+html[data-theme="dark"] .top-back:hover {
+  background: #1e1e1e;
+  color: #e4e4e7;
+}

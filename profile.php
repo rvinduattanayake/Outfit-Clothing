@@ -34,10 +34,18 @@ $stmt->execute();
 $questions = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $answered = count(array_filter($questions, fn($q) => trim((string)$q['answer']) !== ''));
 
+// Messages sent from the Contact Us page (guest messages sent with the same email are included)
+$stmt = $conn->prepare("SELECT * FROM messages WHERE user_id = ? OR (user_id IS NULL AND email = ?) ORDER BY created_at DESC, id DESC");
+$stmt->bind_param("is", $user_id, $user['email']);
+$stmt->execute();
+$messages = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$replied = count(array_filter($messages, fn($m) => trim((string)$m['reply']) !== ''));
+
 $initials = strtoupper(mb_substr($user['first_name'], 0, 1) . mb_substr($user['last_name'], 0, 1));
 $notice = null;
 if (($_GET['order'] ?? '') === 'success')   $notice = 'Thank you! Your order has been placed. You can see it in your order history below.';
 if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been sent. We\'ll show our answer here as soon as we reply.';
+if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sent. Our reply will appear under My Messages.";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,7 +53,7 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile | Outfit Clothing</title>
-  <link href="css/styles.css?v=5" rel="stylesheet" type="text/css">
+  <link href="css/styles.css?v=6" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
   <style>
@@ -295,6 +303,21 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
       margin-bottom: 4px;
     }
 
+    .question .subject {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ff6600;
+      margin-bottom: 4px;
+    }
+
+    .question p.msg {
+      margin: 0;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
     .waiting-note {
       margin-top: 10px;
       font-size: 14px;
@@ -327,8 +350,9 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
     html[data-theme="dark"] .notice { background: #12301f; color: #6ee7a0; }
     html[data-theme="dark"] .status.answered { background: #12301f; color: #6ee7a0; }
     html[data-theme="dark"] .status.waiting { background: #3a2a10; color: #fbbf24; }
+    html[data-theme="dark"] .question .subject { color: #ff8a3d; }
   </style>
-  <script src="js/site.js?v=5"></script>
+  <script src="js/site.js?v=6"></script>
 </head>
 <body>
 
@@ -381,6 +405,7 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
       <div class="profile-actions">
         <a href="index.php" class="pbtn pbtn-primary"><i class="fa fa-bag-shopping"></i> Shop Now</a>
         <a href="ask_question.php" class="pbtn pbtn-outline"><i class="fa fa-circle-question"></i> Ask a Question</a>
+        <a href="contactus.php" class="pbtn pbtn-outline"><i class="fa fa-envelope"></i> Contact Us</a>
         <form action="logout.php" method="POST" style="margin:0">
           <button type="submit" class="pbtn pbtn-danger"><i class="fa fa-right-from-bracket"></i> Logout</button>
         </form>
@@ -391,6 +416,7 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
       <div class="stat"><strong><?= count($orders) ?></strong><span>Orders placed</span></div>
       <div class="stat"><strong><?= htmlspecialchars(format_price($orderTotal)) ?></strong><span>Total spent</span></div>
       <div class="stat"><strong><?= $answered ?> / <?= count($questions) ?></strong><span>Questions answered</span></div>
+      <div class="stat"><strong><?= $replied ?> / <?= count($messages) ?></strong><span>Messages replied</span></div>
     </div>
   </section>
 
@@ -464,11 +490,40 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
     <?php endif; ?>
   </section>
 
+  <!-- Messages sent to the admin from the Contact Us page -->
+  <section class="panel" id="messages">
+    <h2><i class="fa fa-envelope"></i> My Messages</h2>
+    <?php if (!$messages): ?>
+      <div class="empty">
+        <i class="fa fa-envelope-open"></i>
+        You haven't sent us any messages yet. <a href="contactus.php">Contact us</a>
+      </div>
+    <?php else: ?>
+      <?php foreach ($messages as $m): $hasReply = trim((string)$m['reply']) !== ''; ?>
+      <div class="question">
+        <div class="question-top">
+          <div>
+            <div class="subject"><?= htmlspecialchars($m['subject']) ?></div>
+            <p class="msg"><?= htmlspecialchars($m['message']) ?></p>
+            <div class="date">Sent on <?= htmlspecialchars(date('d M Y, g:i A', strtotime($m['created_at']))) ?></div>
+          </div>
+          <span class="status <?= $hasReply ? 'answered' : 'waiting' ?>"><?= $hasReply ? 'Replied' : 'Awaiting reply' ?></span>
+        </div>
+        <?php if ($hasReply): ?>
+          <div class="answer"><strong>Outfit Clothing replied<?= $m['replied_at'] ? ' &middot; ' . htmlspecialchars(date('d M Y', strtotime($m['replied_at']))) : '' ?></strong><?= nl2br(htmlspecialchars($m['reply'])) ?></div>
+        <?php else: ?>
+          <p class="waiting-note">Our team will reply soon. The reply will appear here.</p>
+        <?php endif; ?>
+      </div>
+      <?php endforeach; ?>
+    <?php endif; ?>
+  </section>
+
 </main>
 
 <!--  Footer section -->
 
- <footer class="footer">
+ <footer class="footer" id="footer">
     <div class="footer-container">
       <!-- Column 1: Social Media -->
       <div class="footer-column">
@@ -495,9 +550,9 @@ if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been se
         <h3>Useful Links</h3>
         <ul>
           <li><a href="ask_question.php">FAQs</a></li>
-          <li><a href="#">Return Policy</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="return_policy.html">Return Policy</a></li>
+          <li><a href="privacy_pol.html">Privacy Policy</a></li>
+          <li><a href="contactus.php">Contact Us</a></li>
         </ul>
       </div>
 

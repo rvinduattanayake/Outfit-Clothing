@@ -140,8 +140,8 @@ $signedIn = isset($_SESSION['user_id']);
   }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link href="css/auth-theme.css?v=5" rel="stylesheet" type="text/css">
-<script src="js/site.js?v=5"></script>
+<link href="css/auth-theme.css?v=6" rel="stylesheet" type="text/css">
+<script src="js/site.js?v=6"></script>
 </head>
 
 <body>
@@ -172,7 +172,7 @@ $signedIn = isset($_SESSION['user_id']);
     <a href="profile.php#questions" class="back-btn">My Questions &amp; Answers</a>
   <?php endif; ?>
 
-  <a href="index.php" class="back-btn">← Back to Home</a>
+  <a href="index.php#footer" class="back-btn" data-back-to-footer>← Back</a>
 </div>
 
 </body>

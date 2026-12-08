@@ -19,4 +19,18 @@ $faqCheck = $conn->query("SHOW COLUMNS FROM faq LIKE 'user_id'");
 if ($faqCheck && $faqCheck->num_rows === 0) {
     $conn->query("ALTER TABLE faq ADD COLUMN user_id INT NULL AFTER id, ADD INDEX (user_id)");
 }
+
+// Messages sent from the Contact Us page; the admin's reply shows in the sender's profile
+$conn->query("CREATE TABLE IF NOT EXISTS messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NULL,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    subject VARCHAR(150) NOT NULL,
+    message TEXT NOT NULL,
+    reply TEXT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    replied_at TIMESTAMP NULL DEFAULT NULL,
+    INDEX (user_id)
+)");
 ?>
