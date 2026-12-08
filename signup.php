@@ -86,6 +86,9 @@
 }
 
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="css/auth-theme.css?v=5" rel="stylesheet" type="text/css">
+  <script src="js/site.js?v=5"></script>
 </head>
 <body>
 

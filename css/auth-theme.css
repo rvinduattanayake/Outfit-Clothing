@@ -1,0 +1,135 @@
+/* Dark mode for the standalone form pages (login, signup), which don't load
+   styles.css. The theme itself is set by js/site.js via <html data-theme>. */
+
+/* Floating dark mode toggle (these pages have no nav bar) */
+.theme-toggle-floating {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle-floating:hover {
+  background: #fff;
+  color: #111;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Extra dark overlay on top of the page's background photo */
+html[data-theme="dark"] body {
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.form-container {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .form-container {
+  background: #1e1e1e;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .form-container h2 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .form-container p,
+html[data-theme="dark"] .form-container label {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .form-container a:not([href="index.php"]) {
+  color: #ff8a3d;
+}
+
+html[data-theme="dark"] .form-container input:not([type="radio"]),
+html[data-theme="dark"] .form-container select {
+  background: #262626;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+html[data-theme="dark"] .form-container input::placeholder {
+  color: #8a8a93;
+}
+
+html[data-theme="dark"] .form-container input:focus,
+html[data-theme="dark"] .form-container select:focus {
+  border-color: #ff8a3d;
+}
+
+html[data-theme="dark"] .form-container button {
+  background-color: #ff6600;
+}
+
+html[data-theme="dark"] .form-container button:hover {
+  background-color: #e65c00;
+}
+
+/* Ask a Question page (ask_question.php) */
+.faq-container {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .faq-container {
+  background: #1e1e1e;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .faq-container h2 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .faq-container input,
+html[data-theme="dark"] .faq-container textarea {
+  background: #262626;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+html[data-theme="dark"] .faq-container .asking-as {
+  background: #2a2138;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] .faq-container .asking-as span,
+html[data-theme="dark"] .faq-container .login-hint {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .faq-container .back-btn {
+  color: #b98cf0;
+  border-color: #b98cf0;
+}
+
+html[data-theme="dark"] .faq-container .sent-note {
+  background: #12301f;
+  color: #6ee7a0;
+}

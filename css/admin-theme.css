@@ -1,0 +1,179 @@
+/* Dark mode for the admin pages (dashboard, products, users, orders, FAQs).
+   The theme is set by js/site.js via <html data-theme="dark"> and shared with
+   the shop, so the admin's choice carries across the whole site. */
+
+/* ---------- Toggle ---------- */
+/* Placed inside the dashboard header (data-theme-toggle-host)... */
+.theme-toggle-inline {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: transparent;
+  color: #444;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.theme-toggle-inline:hover {
+  background: #6a0dad;
+  border-color: #6a0dad;
+  color: #fff;
+}
+
+.admin-info[data-theme-toggle-host] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ...or floating at the top-right on pages without a header */
+.theme-toggle-floating {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1000;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #444;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle-floating:hover {
+  background: #6a0dad;
+  border-color: #6a0dad;
+  color: #fff;
+}
+
+/* ---------- Dark theme ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: #121212;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] header h1 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .admin-info,
+html[data-theme="dark"] .card p {
+  color: #a1a1aa;
+}
+
+/* Dashboard */
+html[data-theme="dark"] .sidebar {
+  background: linear-gradient(180deg, #1a1a1a, #0d0d0d);
+  border-right: 1px solid #262626;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] .card {
+  background: #1e1e1e;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .card h3 {
+  color: #b98cf0;
+}
+
+/* Forms (Manage Products) */
+html[data-theme="dark"] .form-card {
+  background: #1e1e1e;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] input:not([type="radio"]):not([type="checkbox"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: #262626;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #8a8a93;
+}
+
+html[data-theme="dark"] .field-label {
+  color: #d4d4d8;
+}
+
+html[data-theme="dark"] .field-label .hint {
+  color: #8a8a93;
+}
+
+html[data-theme="dark"] .price-preview {
+  background: #2a2138;
+  color: #e4e4e7;
+}
+
+/* Tables (products, users, orders) */
+html[data-theme="dark"] table {
+  background: #1e1e1e;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] td {
+  color: #e4e4e7;
+  border-color: #2e2e2e;
+}
+
+html[data-theme="dark"] th {
+  border-color: #2e2e2e;
+}
+
+html[data-theme="dark"] tr:hover {
+  background: #262626;
+}
+
+html[data-theme="dark"] .back-btn {
+  background: #333;
+}
+
+html[data-theme="dark"] .back-btn:hover {
+  background: #6a0dad;
+}
+
+/* FAQ list (inline-styled boxes) */
+html[data-theme="dark"] div[style*="border:1px solid #ccc"] {
+  border-color: #3f3f46 !important;
+  background: #1e1e1e;
+  border-radius: 8px;
+}
+
+html[data-theme="dark"] p[style*="color:green"] {
+  color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .theme-toggle-inline {
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] .theme-toggle-floating {
+  background: #1e1e1e;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}

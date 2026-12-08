@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clothing Store</title>
-  <link href="css/styles.css" rel="stylesheet" type="text/css">	
+  <link href="css/styles.css?v=5" rel="stylesheet" type="text/css">	
 
 
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="js/site.js?v=5"></script>
 </head>
 <body>
 
@@ -19,12 +20,12 @@
 </div>
     
     <ul class="nav-links" id="navLinks">
-	  <li><a href="index.html">Home</a></li>	
-      <li><a href="men.html">Men</a></li>
-      <li><a href="women.html">Women</a></li>
-      <li><a href="kids.html">Kids</a></li>
-      <li><a href="accessories.html">Accessories</a></li>
-      <li><a href="offers.html">Offers</a></li>
+	  <li><a href="index.php">Home</a></li>	
+      <li><a href="men.html?v=4">Men</a></li>
+      <li><a href="women.html?v=4">Women</a></li>
+      <li><a href="kids.html?v=4">Kids</a></li>
+      <li><a href="accessories.html?v=4">Accessories</a></li>
+      <li><a href="offers.php">Offers</a></li>
     </ul>
 
     <div class="right-section">
@@ -33,7 +34,7 @@
         <i class="fa fa-search"></i>
       </div>
       <a href="login.html"><i class="fa fa-user"></i></a>
-      <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+      <a href="cart.html?v=4"><i class="fa fa-shopping-cart"></i></a>
     </div>
 
     <i class="fa fa-bars menu-icon" id="menuIcon"></i>
@@ -79,7 +80,7 @@
           <div>
             <p>${item.name}</p>
             <small>Price: Rs.${item.price}</small><br>
-            <a href="#" class="remove-item" data-name="${item.name}">Remove</a>
+            <a href="#" class="remove-item" data-name="${item.name}" title="Remove ${item.name} from cart" aria-label="Remove ${item.name} from cart"><i class="fa fa-trash-can"></i> Remove</a>
           </div>
         </div>
       </td>

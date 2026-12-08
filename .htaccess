@@ -1,0 +1,8 @@
+# Make browsers check with the server before reusing a cached page, stylesheet
+# or script, so edits show up on a normal reload (no Ctrl+F5 needed).
+# Unchanged files still come back as a quick "304 Not Modified".
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

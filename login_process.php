@@ -30,8 +30,9 @@ if ($result->num_rows === 1) {
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_name'] = $user['first_name'];  // Add this line
     $_SESSION['user_email'] = $user['email'];       // optional
+    $_SESSION['welcome_name'] = $user['first_name']; // shows the welcome pop-up once on the home page
 
-    header("Location: profile.php");  // Redirect to profile
+    header("Location: index.php");
     exit;
   }
 }
