@@ -7,6 +7,7 @@ if (isset($_POST['add'])) {
   $name = trim($_POST['name']);
   $description = trim($_POST['description']);
   $price = floatval($_POST['price']);
+  $discount = clean_discount($_POST['discount'] ?? 0);
   $category = $_POST['category'];
 
   // IMAGE
@@ -24,11 +25,11 @@ if (isset($_POST['add'])) {
   }
 
   $stmt = $conn->prepare(
-    "INSERT INTO products (name, description, price, category, image)
-     VALUES (?, ?, ?, ?, ?)"
+    "INSERT INTO products (name, description, price, discount, category, image)
+     VALUES (?, ?, ?, ?, ?, ?)"
   );
 
-  $stmt->bind_param("ssdss", $name, $description, $price, $category, $image);
+  $stmt->bind_param("ssdiss", $name, $description, $price, $discount, $category, $image);
 
   if ($stmt->execute()) {
     header("Location: product_crud.php?success=1");
@@ -45,6 +46,7 @@ if (isset($_POST['update'])) {
   $name = trim($_POST['name']);
   $description = trim($_POST['description']);
   $price = floatval($_POST['price']);
+  $discount = clean_discount($_POST['discount'] ?? 0);
   $category = $_POST['category'];
 
   if (!empty($_FILES['image']['name'])) {
@@ -57,19 +59,19 @@ if (isset($_POST['update'])) {
 
     $stmt = $conn->prepare(
       "UPDATE products 
-       SET name=?, description=?, price=?, category=?, image=?
+       SET name=?, description=?, price=?, discount=?, category=?, image=?
        WHERE id=?"
     );
-    $stmt->bind_param("ssdssi", $name, $description, $price, $category, $image, $id);
+    $stmt->bind_param("ssdissi", $name, $description, $price, $discount, $category, $image, $id);
 
   } else {
 
     $stmt = $conn->prepare(
       "UPDATE products 
-       SET name=?, description=?, price=?, category=?
+       SET name=?, description=?, price=?, discount=?, category=?
        WHERE id=?"
     );
-    $stmt->bind_param("ssdsi", $name, $description, $price, $category, $id);
+    $stmt->bind_param("ssdisi", $name, $description, $price, $discount, $category, $id);
   }
 
   $stmt->execute();

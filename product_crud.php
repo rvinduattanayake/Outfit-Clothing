@@ -75,6 +75,44 @@ h2{
   transform:translateY(-2px);
 }
 
+/* ===== DISCOUNT ===== */
+.field-label{
+  display:block;
+  margin-top:10px;
+  font-size:13px;
+  font-weight:600;
+  color:#444;
+}
+
+.field-label .hint{
+  font-weight:400;
+  color:#888;
+}
+
+.price-preview{
+  margin:6px 0 4px;
+  padding:10px 14px;
+  border-radius:8px;
+  background:#f3ecfb;
+  color:#333;
+  font-size:14px;
+  min-height:20px;
+}
+
+.price-preview:empty{
+  display:none;
+}
+
+.discount-pill{
+  display:inline-block;
+  background:#e53935;
+  color:#fff;
+  padding:2px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
 /* ===== TABLE ===== */
 table{
   width:100%;
@@ -149,6 +187,9 @@ img{
   transform:translateY(-2px);
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="css/admin-theme.css?v=5" rel="stylesheet" type="text/css">
+<script src="js/site.js?v=5"></script>
 </head>
 
 <body>
@@ -167,8 +208,15 @@ img{
 
 <textarea name="description" placeholder="Description" required><?= $product['description'] ?? '' ?></textarea>
 
-<input type="number" step="0.01" name="price" placeholder="Price" required
+<label class="field-label" for="price">Original Price (Rs.)</label>
+<input type="number" step="0.01" min="0" id="price" name="price" placeholder="Price" required
        value="<?= $product['price'] ?? '' ?>">
+
+<label class="field-label" for="discount">Discount (%) <span class="hint">0 = no discount, up to <?= MAX_DISCOUNT ?>%. Discounted products also appear on the Offers page.</span></label>
+<input type="number" step="1" min="0" max="<?= MAX_DISCOUNT ?>" id="discount" name="discount" placeholder="Discount %"
+       value="<?= (int)($product['discount'] ?? 0) ?>">
+
+<div class="price-preview" id="pricePreview" aria-live="polite"></div>
 
 <select name="category" required>
   <option value="">Select Category</option>
@@ -194,6 +242,8 @@ img{
   <th>Name</th>
   <th>Description</th>
   <th>Price</th>
+  <th>Discount</th>
+  <th>Final Price</th>
   <th>Category</th>
   <th>Image</th>
   <th>Actions</th>
@@ -207,9 +257,11 @@ while($row = $result->fetch_assoc()):
   <td><?= $row['id'] ?></td>
   <td><?= $row['name'] ?></td>
   <td><?= $row['description'] ?></td>
-  <td>Rs.<?= $row['price'] ?></td>
+  <td>Rs.<?= number_format($row['price'], 2) ?></td>
+  <td><?= product_discount($row) ? '<span class="discount-pill">' . product_discount($row) . '% OFF</span>' : '&mdash;' ?></td>
+  <td><strong>Rs.<?= number_format(final_price($row), 2) ?></strong></td>
   <td><?= ucfirst($row['category']) ?></td>
-  <td><img src="../images/<?= $row['image'] ?>" width="70"></td>
+  <td><img src="images/<?= htmlspecialchars($row['image']) ?>" width="70"></td>
   <td>
     <a class="action-link edit" href="product_crud.php?id=<?= $row['id'] ?>">Edit</a>
     <a class="action-link delete" href="product_process.php?delete=<?= $row['id'] ?>"
@@ -224,6 +276,33 @@ while($row = $result->fetch_assoc()):
 <a href="admin_dashboard.html" class="back-btn">← Back to Dashboard</a>
 
 <script>
+// Live preview of the discounted price
+(function () {
+  const price = document.getElementById('price');
+  const discount = document.getElementById('discount');
+  const preview = document.getElementById('pricePreview');
+  const MAX = <?= MAX_DISCOUNT ?>;
+  const fmt = n => 'Rs. ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function update() {
+    const p = parseFloat(price.value);
+    let d = Math.round(parseFloat(discount.value) || 0);
+    d = Math.max(0, Math.min(MAX, d));
+    if (!p || p <= 0) { preview.innerHTML = ''; return; }
+    if (d === 0) {
+      preview.innerHTML = 'Selling price: <strong>' + fmt(p) + '</strong> (no discount)';
+      return;
+    }
+    const newPrice = Math.round(p * (100 - d)) / 100;
+    preview.innerHTML = 'New price: <s>' + fmt(p) + '</s> &rarr; <strong>' + fmt(newPrice) + '</strong>'
+      + ' <span class="discount-pill">' + d + '% OFF</span>'
+      + ' &nbsp;(customer saves ' + fmt(p - newPrice) + ')';
+  }
+  price.addEventListener('input', update);
+  discount.addEventListener('input', update);
+  update();
+})();
+
 function confirmProductAction(){
   const isUpdate = new URLSearchParams(window.location.search).has('id');
   return confirm(isUpdate ? 

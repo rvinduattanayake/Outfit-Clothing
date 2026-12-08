@@ -3,7 +3,7 @@ session_start();
 include 'db.php';
 
 if (isset($_GET['add'])) {
-    $id = $_GET['add'];
+    $id = (int)$_GET['add'];
 
     $result = $conn->query("SELECT * FROM products WHERE id=$id");
     $product = $result->fetch_assoc();
@@ -17,7 +17,7 @@ if (isset($_GET['add'])) {
     } else {
         $_SESSION['cart'][$id] = [
             'name' => $product['name'],
-            'price' => $product['price'],
+            'price' => final_price($product),   // discounted price, if any
             'image' => $product['image'],
             'qty' => 1
         ];

@@ -12,7 +12,6 @@
       justify-content: space-between;
       align-items: center;
       background: transparent;
-      transition: background 0.3s ease;
       padding: 12px 30px;
       position: fixed;
       top:0;
@@ -22,9 +21,6 @@
       transition: background 0.3s ease;
     }
     
-    nav.scrolled {
-    background: rgba(0, 0, 0, 0.9);
-}
   
     .logo {
   display: flex;
@@ -146,9 +142,81 @@
         display: none;
       }
     }
-    nav.scrolled {
-  background-color: rgba(0, 0, 0, 0.95);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+/* Nav stays transparent over the home page cover image, and gets a dark
+   frosted background once scrolled or on pages without a cover image,
+   so the white links stay readable over light content. */
+nav.scrolled,
+body:not(:has(.hero)) nav {
+  background-color: rgba(17, 17, 17, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark mode toggle in the nav */
+.theme-toggle {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle:hover {
+  background: #fff;
+  color: #111;
+}
+
+/* On phones the right-hand icon group is hidden; keep just the toggle visible */
+@media (max-width: 768px) {
+  nav .right-section {
+    display: flex;
+    margin-left: auto;
+    margin-right: 15px;
+  }
+
+  nav .right-section > :not(.theme-toggle) {
+    display: none;
+  }
+}
+
+/* Back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #ff6600;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.3s;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #e65c00;
 }
 /* ====== General Styles ====== */
 body {
@@ -751,6 +819,34 @@ input:focus {
       padding: 50px 0 20px;
       text-align: center;
       font-family: 'Poppins', sans-serif;
+      /* Stretch edge to edge even when the page gives <body> padding */
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+    }
+
+    /* Some pages pad <body>; drop the bottom padding so the footer meets the bottom edge */
+    body:has(> .footer) {
+      padding-bottom: 0 !important;
+    }
+
+    /* On short pages (e.g. an empty cart) the footer ends above the bottom of the
+       window. Paint the space below <body> in the footer colour so no light gap
+       shows; <body> keeps its own light background above the footer. */
+    html:has(body > .footer) {
+      background-color: #111;
+    }
+
+    html[data-theme="dark"]:has(body > .footer) {
+      background-color: #0a0a0a;
+    }
+
+    body {
+      background-color: #f9f9f9;
+    }
+
+    /* The full-bleed footer is 100vw wide, which includes the scrollbar; hide that overflow */
+    html {
+      overflow-x: hidden;
     }
 
     .footer-container {
@@ -973,12 +1069,15 @@ body {
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.7s ease-in-out;
+      transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .slide {
       min-width: 100%;
       height: 100%;
+      backface-visibility: hidden;
     }
 
     .slide img {
@@ -1222,3 +1321,538 @@ body {
     }
 
 
+
+/* ===================== DARK MODE =====================
+   Toggled by js/site.js via <html data-theme="dark">. The selectors are
+   prefixed with html[data-theme="dark"] so they also override the
+   per-page <style> blocks. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: #121212;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .categories-section h2,
+html[data-theme="dark"] .testimonial h2,
+html[data-theme="dark"] .testimonial h3,
+html[data-theme="dark"] .offers-title,
+html[data-theme="dark"] .offer-details h2,
+html[data-theme="dark"] .row-2 h2,
+html[data-theme="dark"] .col-4 h4,
+html[data-theme="dark"] .col-2 h4,
+html[data-theme="dark"] .product h2,
+html[data-theme="dark"] .price,
+html[data-theme="dark"] #total,
+html[data-theme="dark"] #total h3,
+html[data-theme="dark"] #total span {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .col-4 p,
+html[data-theme="dark"] .product-info p,
+html[data-theme="dark"] .card-body p,
+html[data-theme="dark"] .product p,
+html[data-theme="dark"] .testimonial p,
+html[data-theme="dark"] .offer-details p,
+html[data-theme="dark"] .offer-details small {
+  color: #a1a1aa;
+}
+
+/* Surfaces: cards, panels and sections */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .product,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .col-4,
+html[data-theme="dark"] .offer,
+html[data-theme="dark"] .cart-page {
+  background: #1e1e1e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .testimonial,
+html[data-theme="dark"] .offers-section {
+  background: #181818;
+}
+
+html[data-theme="dark"] .testimonial .col-4 {
+  background: #262626;
+}
+
+/* Buttons that are black in light mode */
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .add-btn,
+html[data-theme="dark"] .view-btn,
+html[data-theme="dark"] .add-cart-btn,
+html[data-theme="dark"] .actions a {
+  background: #333;
+  color: #fff;
+  border: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] .add-btn:hover,
+html[data-theme="dark"] .add-cart-btn:hover,
+html[data-theme="dark"] .view-btn:hover {
+  background: #ff6600;
+  border-color: #ff6600;
+}
+
+/* Tables and form fields */
+html[data-theme="dark"] table,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  border-color: #333;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] #cart-table th,
+html[data-theme="dark"] th {
+  background: #262626;
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .row-2 select {
+  background: #262626;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+html[data-theme="dark"] .row-2 {
+  border-bottom-color: #2a2a2a;
+}
+
+/* Nav search box */
+html[data-theme="dark"] .search-bar {
+  background: #262626;
+}
+
+html[data-theme="dark"] .search-bar input {
+  background: transparent;
+}
+
+html[data-theme="dark"] .search-bar i {
+  color: #e4e4e7;
+}
+
+/* Footer is already dark; deepen it slightly so it separates from the page */
+html[data-theme="dark"] .footer {
+  background-color: #0a0a0a;
+  border-top: 1px solid #262626;
+}
+
+/* ===================== CART ===================== */
+/* Remove button: large tap target, icon + label, clear hover/focus states */
+a.remove,
+a.remove-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 110px;
+  min-height: 44px;
+  padding: 10px 18px;
+  margin: 0;
+  border: 2px solid #e53935;
+  border-radius: 8px;
+  background: #fff;
+  color: #e53935;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+a.remove:hover,
+a.remove:focus-visible,
+a.remove-item:hover,
+a.remove-item:focus-visible {
+  background: #e53935;
+  color: #fff;
+  outline: none;
+}
+
+a.remove:focus-visible,
+a.remove-item:focus-visible {
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.35);
+}
+
+a.remove:active,
+a.remove-item:active {
+  transform: scale(0.96);
+}
+
+html[data-theme="dark"] a.remove,
+html[data-theme="dark"] a.remove-item {
+  background: transparent;
+  color: #ff6b66;
+  border-color: #ff6b66;
+}
+
+html[data-theme="dark"] a.remove:hover,
+html[data-theme="dark"] a.remove-item:hover {
+  background: #e53935;
+  border-color: #e53935;
+  color: #fff;
+}
+
+
+/* Offers linked from search results (offers.html#offer-N): keep them clear of the fixed nav */
+.offer {
+  scroll-margin-top: 90px;
+}
+
+/* ===================== DISCOUNTS =====================
+   Set in admin > Manage Products; markup comes from product_helpers.php */
+.has-discount {
+  position: relative;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  background: #e53935;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.price-old {
+  color: #999;
+  font-weight: 400;
+  font-size: 0.85em;
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+
+.price-new {
+  color: #e53935;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .price-old {
+  color: #8a8a93;
+}
+
+html[data-theme="dark"] .price-new {
+  color: #ff6b66;
+}
+
+/* "More Deals" on offers.php: discounted products from the database */
+.deals-section {
+  padding: 20px 20px 70px;
+  background-color: #f9f9f9;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.deal-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  scroll-margin-top: 90px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.deal-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.deal-body {
+  padding: 16px;
+}
+
+.deal-category {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+}
+
+.deal-body h3 {
+  font-size: 1.1rem;
+  margin: 6px 0;
+  color: #222;
+}
+
+.deal-body p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.deal-body .price {
+  margin: 10px 0 14px;
+  font-size: 1.1rem;
+}
+
+.deal-body .btn {
+  margin: 3px;
+}
+
+.deal-body .deal-view {
+  background: #007bff;
+}
+
+html[data-theme="dark"] .deals-section {
+  background: #181818;
+}
+
+html[data-theme="dark"] .deal-card {
+  background: #1e1e1e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .deal-body h3 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .deal-body p {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .deal-body .deal-view {
+  background: #007bff;
+  border-color: #007bff;
+}
+
+/* New Arrivals (index.php): links styled as the existing buttons */
+.product-info a.add-btn {
+  text-decoration: none;
+  margin: 2px;
+}
+
+.product-info a.view-arrival {
+  background: #007bff;
+}
+
+.product-info a.view-arrival:hover {
+  background: #0062cc;
+}
+
+.arrivals-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666;
+}
+
+/* ===================== WELCOME POP-UP (after login, index.php) ===================== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.welcome-overlay.open {
+  opacity: 1;
+}
+
+.welcome-overlay.closing {
+  opacity: 0;
+}
+
+.welcome-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px 28px;
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  overflow: hidden;
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ff6600, #e53935, #6a0dad);
+}
+
+.welcome-overlay.open .welcome-card {
+  transform: translateY(0) scale(1);
+}
+
+.welcome-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #888;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.welcome-close:hover {
+  background: #f1f1f1;
+  color: #111;
+}
+
+.welcome-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6600, #e53935);
+  box-shadow: 0 8px 20px rgba(229, 57, 53, 0.35);
+}
+
+.welcome-kicker {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ff6600;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.welcome-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin: 0 0 10px;
+  color: #111;
+}
+
+.welcome-text {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.welcome-primary,
+.welcome-secondary {
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.welcome-primary {
+  border: none;
+  background: #ff6600;
+  color: #fff;
+}
+
+.welcome-primary:hover {
+  background: #e65c00;
+  transform: translateY(-2px);
+}
+
+.welcome-secondary {
+  border: 2px solid #111;
+  color: #111;
+}
+
+.welcome-secondary:hover {
+  background: #111;
+  color: #fff;
+}
+
+.welcome-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #6a0dad;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.welcome-link:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="dark"] .welcome-card {
+  background: #1e1e1e;
+}
+
+html[data-theme="dark"] .welcome-card h2 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .welcome-text {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .welcome-close:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+html[data-theme="dark"] .welcome-secondary {
+  border-color: #e4e4e7;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] .welcome-secondary:hover {
+  background: #e4e4e7;
+  color: #111;
+}
+
+html[data-theme="dark"] .welcome-link {
+  color: #b98cf0;
+}

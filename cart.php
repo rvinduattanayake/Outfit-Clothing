@@ -1,12 +1,13 @@
 <?php
 session_start();
+require_once 'product_helpers.php';
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
 <title>Shopping Cart</title>
-<link href="css/styles.css" rel="stylesheet" type="text/css">
+<link href="css/styles.css?v=5" rel="stylesheet" type="text/css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
@@ -39,8 +40,39 @@ img {
   margin: 0 5px;
 }
 
-.remove {
-  background: red;
+/* Empty cart message */
+.cart-empty {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.cart-empty i {
+  font-size: 48px;
+  color: #bbb;
+  margin-bottom: 15px;
+}
+
+.cart-empty p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.cart-empty a {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #ff6600;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cart-empty a:hover {
+  background: #e65c00;
+}
+
+.cart-main {
+  min-height: calc(100vh - 420px);
 }
 
 .total {
@@ -49,6 +81,7 @@ img {
   text-align: right;
 }
 </style>
+  <script src="js/site.js?v=5"></script>
 </head>
 
 <body>
@@ -65,35 +98,16 @@ img {
       <li><a href="women.php">Women</a></li>
       <li><a href="kids.php">Kids</a></li>
       <li><a href="accessories.php">Accessories</a></li>
-      <li><a href="offers.html">Offers</a></li>
+      <li><a href="offers.php">Offers</a></li>
     </ul>
 
-    <?php if (isset($_SESSION['user_name'])): ?>
-<div class="user-info" style="font-family: Arial, sans-serif; display: flex; align-items: center; gap: 10px;">
-
-<a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>">
-    <i class="fa fa-user" style="color:purple;"></i>
-</a>
-
-  <span style="color: #007bff; font-weight: bold;">Hi, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
-  <a href="logout.php" 
-     style="padding: 6px 12px; background-color: #ff4d4f; color: #fff; text-decoration: none; border-radius: 5px; font-size: 14px; transition: background 0.3s;"
-     onmouseover="this.style.backgroundColor='#ff7875';"
-     onmouseout="this.style.backgroundColor='#ff4d4f';">
-    Logout
-  </a>
-</div>
-
-<?php else: ?>
-  <a href="login.php"><i class="fa fa-user"></i></a>
-<?php endif; ?>
 
     <div class="right-section">
       <div class="search-bar">
         <input type="text" placeholder="Search...">
         <i class="fa fa-search"></i>
       </div>
-      <a href="login.php"><i class="fa fa-user"></i></a>
+      <a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>" title="<?= isset($_SESSION['user_id']) ? 'My profile' : 'Log in' ?>"><i class="fa fa-user"></i></a>
       <a href="cart.php"><i class="fa fa-shopping-cart"></i></a>
     </div>
 
@@ -103,8 +117,16 @@ img {
   <br>
   <br>
 
+<main class="cart-main">
 <h2>Shopping Cart</h2>
 
+<?php if (empty($_SESSION['cart'])): ?>
+<div class="cart-empty">
+  <i class="fa fa-shopping-cart"></i>
+  <p>Your cart is empty.</p>
+  <a href="products.php">Continue Shopping</a>
+</div>
+<?php else: ?>
 <table>
 <tr>
   <th>Image</th>
@@ -127,15 +149,19 @@ foreach ($_SESSION['cart'] as $id => $item):
 <tr>
   <td><img src="images/<?= $item['image'] ?>"></td>
   <td><?= $item['name'] ?></td>
-  <td>$<?= $item['price'] ?></td>
+  <td><?= format_price($item['price']) ?></td>
   <td class="actions">
     <a href="cart_process.php?decrease=<?= $id ?>">−</a>
     <?= $item['qty'] ?>
     <a href="cart_process.php?increase=<?= $id ?>">+</a>
   </td>
-  <td>$<?= number_format($total, 2) ?></td>
+  <td><?= format_price($total) ?></td>
   <td>
-    <a href="cart_process.php?remove=<?= $id ?>" class="remove">Remove</a>
+    <a href="cart_process.php?remove=<?= $id ?>" class="remove"
+       title="Remove <?= htmlspecialchars($item['name']) ?> from cart"
+       aria-label="Remove <?= htmlspecialchars($item['name']) ?> from cart">
+      <i class="fa fa-trash-can"></i> Remove
+    </a>
   </td>
 </tr>
 
@@ -143,10 +169,12 @@ foreach ($_SESSION['cart'] as $id => $item):
 
 <tr>
   <td colspan="4" class="total">Subtotal</td>
-  <td colspan="2" class="total">$<?= number_format($subtotal, 2) ?></td>
+  <td colspan="2" class="total"><?= format_price($subtotal) ?></td>
 </tr>
 
 </table>
+<?php endif; ?>
+</main>
 
 <br>
 <br>

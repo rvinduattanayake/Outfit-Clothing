@@ -8,7 +8,7 @@ session_start();
 <head>
   <meta charset="UTF-8">
   <title>Our Products</title>
-  <link href="css/styles.css" rel="stylesheet" type="text/css">
+  <link href="css/styles.css?v=5" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
@@ -111,6 +111,7 @@ session_start();
       }
     }
   </style>
+  <script src="js/site.js?v=5"></script>
 </head>
 
 <body>
@@ -127,35 +128,16 @@ session_start();
       <li><a href="women.php">Women</a></li>
       <li><a href="kids.php">Kids</a></li>
       <li><a href="accessories.php">Accessories</a></li>
-      <li><a href="offers.html">Offers</a></li>
+      <li><a href="offers.php">Offers</a></li>
     </ul>
 
-    <?php if (isset($_SESSION['user_name'])): ?>
-<div class="user-info" style="font-family: Arial, sans-serif; display: flex; align-items: center; gap: 10px;">
-
-<a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>">
-    <i class="fa fa-user" style="color:purple;"></i>
-</a>
-
-  <span style="color: #007bff; font-weight: bold;">Hi, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
-  <a href="logout.php" 
-     style="padding: 6px 12px; background-color: #ff4d4f; color: #fff; text-decoration: none; border-radius: 5px; font-size: 14px; transition: background 0.3s;"
-     onmouseover="this.style.backgroundColor='#ff7875';"
-     onmouseout="this.style.backgroundColor='#ff4d4f';">
-    Logout
-  </a>
-</div>
-
-<?php else: ?>
-  <a href="login.php"><i class="fa fa-user"></i></a>
-<?php endif; ?>
 
     <div class="right-section">
       <div class="search-bar">
         <input type="text" placeholder="Search...">
         <i class="fa fa-search"></i>
       </div>
-      <a href="login.php"><i class="fa fa-user"></i></a>
+      <a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>" title="<?= isset($_SESSION['user_id']) ? 'My profile' : 'Log in' ?>"><i class="fa fa-user"></i></a>
       <a href="cart.php"><i class="fa fa-shopping-cart"></i></a>
     </div>
 
@@ -172,14 +154,15 @@ session_start();
 $result = $conn->query("SELECT * FROM products");
 while ($row = $result->fetch_assoc()):
 ?>
-  <div class="product">
+  <div class="product<?= product_discount($row) ? ' has-discount' : '' ?>">
+    <?= discount_badge($row) ?>
     <img src="images/<?= $row['image'] ?>" alt="<?= $row['name'] ?>">
     <div class="product-content">
       <h2><?= $row['name'] ?></h2>
       <p><?= $row['description'] ?></p>
-      <div class="price">$<?= $row['price'] ?></div>
+      <?= price_html($row) ?>
       <a href="cart_process.php?add=<?= $row['id'] ?>" class="btn">Add to Cart</a>
-      <a href="productDetails.html?id=<?= $row['id'] ?>" class="btn" style="background:#007bff; margin-top:5px;">View</a>
+      <a href="productDetails.php?id=<?= (int)$row['id'] ?>" class="btn" style="background:#007bff; margin-top:5px;">View</a>
     </div>
   </div>
 <?php endwhile; ?>

@@ -1,5 +1,6 @@
 <?php
 session_start();
+$signedIn = isset($_SESSION['user_id']);
 ?>
 
 <!DOCTYPE html>
@@ -101,7 +102,46 @@ session_start();
 }
 
 
+  .asking-as {
+    margin: 0 0 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f4f1fa;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .asking-as span {
+    color: #777;
+  }
+
+  .login-hint {
+    font-size: 13px;
+    color: #777;
+    margin: -4px 0 14px;
+  }
+
+  .login-hint a {
+    color: #6a0dad;
+    font-weight: 600;
+  }
+
+  .sent-note {
+    margin: 0 0 14px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #e8f7ee;
+    color: #1e7b45;
+    font-size: 14px;
+  }
+
+  .faq-container .back-btn + .back-btn {
+    margin-left: 6px;
+  }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="css/auth-theme.css?v=5" rel="stylesheet" type="text/css">
+<script src="js/site.js?v=5"></script>
 </head>
 
 <body>
@@ -109,13 +149,28 @@ session_start();
 <div class="faq-container">
   <h2>Ask a Question</h2>
 
+  <?php if (isset($_GET['sent'])): ?>
+    <p class="sent-note"><i class="fa fa-circle-check"></i> Thanks! Your question has been sent.</p>
+  <?php endif; ?>
+
   <form action="faq_process.php" method="POST">
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="Your Email" required>
-    <textarea name="question" placeholder="Type your question here..." required></textarea>
+    <?php if ($signedIn): ?>
+      <!-- Signed in: name and email come from the account -->
+      <p class="asking-as">Asking as <strong><?= htmlspecialchars($_SESSION['user_name']) ?></strong><br>
+        <span><?= htmlspecialchars($_SESSION['user_email'] ?? '') ?></span></p>
+    <?php else: ?>
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <p class="login-hint"><a href="login.php">Log in</a> to skip this and see our answers in your profile.</p>
+    <?php endif; ?>
+    <textarea name="question" placeholder="Type your question here..." required maxlength="1000"></textarea>
 
     <button type="submit">Submit Question</button>
   </form>
+
+  <?php if ($signedIn): ?>
+    <a href="profile.php#questions" class="back-btn">My Questions &amp; Answers</a>
+  <?php endif; ?>
 
   <a href="index.php" class="back-btn">← Back to Home</a>
 </div>

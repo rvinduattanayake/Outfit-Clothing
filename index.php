@@ -1,5 +1,6 @@
 <?php
 session_start();
+include 'db.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,12 +8,13 @@ session_start();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clothing Store</title>
-  <link href="css/styles.css" rel="stylesheet" type="text/css">	
+  <link href="css/styles.css?v=5" rel="stylesheet" type="text/css">	
 
 
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <script src="js/site.js?v=5"></script>
 </head>
 <body>
 
@@ -23,40 +25,21 @@ session_start();
     </div>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>	
+      <li><a href="index.php">Home</a></li>	
       <li><a href="men.php">Men</a></li>
       <li><a href="women.php">Women</a></li>
       <li><a href="kids.php">Kids</a></li>
       <li><a href="accessories.php">Accessories</a></li>
-      <li><a href="offers.html">Offers</a></li>
+      <li><a href="offers.php">Offers</a></li>
     </ul>
 
-<?php if (isset($_SESSION['user_name'])): ?>
-<div class="user-info" style="font-family: Arial, sans-serif; display: flex; align-items: center; gap: 10px;">
-
-<a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>">
-    <i class="fa fa-user" style="color:purple;"></i>
-</a>
-
-  <span style="color: #007bff; font-weight: bold;">Hi, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
-  <a href="logout.php" 
-     style="padding: 6px 12px; background-color: #ff4d4f; color: #fff; text-decoration: none; border-radius: 5px; font-size: 14px; transition: background 0.3s;"
-     onmouseover="this.style.backgroundColor='#ff7875';"
-     onmouseout="this.style.backgroundColor='#ff4d4f';">
-    Logout
-  </a>
-</div>
-
-<?php else: ?>
-  <a href="login.php"><i class="fa fa-user"></i></a>
-<?php endif; ?>
 
     <div class="right-section">
       <div class="search-bar">
         <input type="text" placeholder="Search...">
         <i class="fa fa-search"></i>
       </div>
-      <a href="login.php"><i class="fa fa-user"></i></a>
+      <a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>" title="<?= isset($_SESSION['user_id']) ? 'My profile' : 'Log in' ?>"><i class="fa fa-user"></i></a>
       <a href="cart.php"><i class="fa fa-shopping-cart"></i></a>
     </div>
 
@@ -106,175 +89,103 @@ session_start();
 
   <div class="slider">
     <div class="slides">
-      <div class="slide"><img src="images/girl6.jpg"alt="Fashion Model 3"></div>
-      <div class="slide"><img src="images/girl3.jpg" alt="Fashion Model 4"></div>
-      <div class="slide"><img src="images/girl4.jpg" alt="Fashion Model 1"></div>
-      <div class="slide"><img src="images/girl2.jpg" alt="Fashion Model 2"></div>
+      <div class="slide"><img src="images/slider/girl6.jpg" alt="Fashion Model 3" decoding="async"></div>
+      <div class="slide"><img src="images/slider/girl3.jpg" alt="Fashion Model 4" decoding="async"></div>
+      <div class="slide"><img src="images/slider/girl4.jpg" alt="Fashion Model 1" decoding="async"></div>
+      <div class="slide"><img src="images/slider/girl2.jpg" alt="Fashion Model 2" decoding="async"></div>
     </div>
 
-    <button class="prev">&#10094;</button>
-    <button class="next">&#10095;</button>
+    <button class="prev" aria-label="Previous slide">&#10094;</button>
+    <button class="next" aria-label="Next slide">&#10095;</button>
 
     <div class="dots"></div>
   </div>
 
   <script>
-    const slides = document.querySelector('.slides');
-    const slideCount = document.querySelectorAll('.slide').length;
-    const dotsContainer = document.querySelector('.dots');
-    let index = 0;
+    (function () {
+      const slider = document.querySelector('.slider');
+      const slides = slider.querySelector('.slides');
+      const slideCount = slider.querySelectorAll('.slide').length;
+      const dotsContainer = slider.querySelector('.dots');
+      const HOLD = 1000;        // how long each photo stays still
+      const SLIDE_TIME = 600;   // matches the .slides transition in styles.css
+      const INTERVAL = HOLD + SLIDE_TIME;
+      let index = 0;
+      let timer = null;
 
-    // Create dots dynamically
-    for (let i = 0; i < slideCount; i++) {
-      const dot = document.createElement('div');
-      dot.classList.add('dot');
-      if (i === 0) dot.classList.add('active');
-      dot.addEventListener('click', () => moveToSlide(i));
-      dotsContainer.appendChild(dot);
-    }
+      // Create dots dynamically
+      for (let i = 0; i < slideCount; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => { moveToSlide(i); restart(); });
+        dotsContainer.appendChild(dot);
+      }
+      const dots = dotsContainer.querySelectorAll('.dot');
 
-    const dots = document.querySelectorAll('.dot');
+      // Move to a specific slide (translate3d keeps the animation on the GPU)
+      function moveToSlide(i) {
+        index = (i + slideCount) % slideCount;
+        slides.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+        dots.forEach((dot, d) => dot.classList.toggle('active', d === index));
+      }
 
-    // Move to specific slide
-    function moveToSlide(slideIndex) {
-      index = slideIndex;
-      slides.style.transform = `translateX(-${index * 100}%)`;
-      updateDots();
-    }
+      // Autoplay runs while the carousel is on screen: as the user scrolls it into
+      // view the photos start changing (one second each); scrolled away, it stops.
+      // It also restarts after manual navigation and stops while the tab is hidden.
+      let inView = false;
+      function start() { stop(); if (inView && !document.hidden) timer = setInterval(() => moveToSlide(index + 1), INTERVAL); }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      function restart() { start(); }
 
-    // Update dot styles
-    function updateDots() {
-      dots.forEach(dot => dot.classList.remove('active'));
-      dots[index].classList.add('active');
-    }
+      slider.querySelector('.next').addEventListener('click', () => { moveToSlide(index + 1); restart(); });
+      slider.querySelector('.prev').addEventListener('click', () => { moveToSlide(index - 1); restart(); });
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
 
-    // Next/Prev Buttons
-    document.querySelector('.next').addEventListener('click', () => {
-      index = (index + 1) % slideCount;
-      moveToSlide(index);
-    });
+      new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        inView ? start() : stop();
+      }, { threshold: 0.3 }).observe(slider);
 
-    document.querySelector('.prev').addEventListener('click', () => {
-      index = (index - 1 + slideCount) % slideCount;
-      moveToSlide(index);
-    });
-
-    // Auto Slide every 5 seconds
-    setInterval(() => {
-      index = (index + 1) % slideCount;
-      moveToSlide(index);
-    }, 5000);
+      // Touch swipe on phones
+      let touchX = null;
+      slider.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+      slider.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) moveToSlide(index + (dx < 0 ? 1 : -1));
+        touchX = null;
+        start();
+      });
+    })();
   </script>
 
 
   <h2>New Arrivals</h2>
 
   <div class="arrivals-container">
-
-    <!-- Product 1 -->
-    <div class="product-card">
+  <?php
+  // The 8 most recently added products (highest id first)
+  $arrivals = $conn->query("SELECT * FROM products ORDER BY id DESC LIMIT 8")->fetch_all(MYSQLI_ASSOC);
+  foreach ($arrivals as $row):
+  ?>
+    <div class="product-card<?= product_discount($row) ? ' has-discount' : '' ?>">
+      <?= discount_badge($row) ?>
       <div class="product-image">
-        <img src="images/img5.jpg">
+        <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>" loading="lazy">
       </div>
       <div class="product-info">
-        <h3>Classic White T-Shirt</h3>
-        <p>Men's Wear</p>
-        <p class="price">Rs.3000</p>
-        <button class="add-btn">Add to Cart</button>
+        <h3><?= htmlspecialchars($row['name']) ?></h3>
+        <p><?= htmlspecialchars(ucfirst($row['category'])) ?></p>
+        <?= price_html($row) ?>
+        <a href="cart_process.php?add=<?= (int)$row['id'] ?>" class="add-btn">Add to Cart</a>
+        <a href="productDetails.php?id=<?= (int)$row['id'] ?>" class="add-btn view-arrival">View</a>
       </div>
     </div>
-
-    <!-- Product 2 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/chinos.webp" alt="Floral Summer Dress">
-      </div>
-      <div class="product-info">
-        <h3>Floral Summer Dress</h3>
-        <p>Women's Wear</p>
-        <p class="price">$49.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 3 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/cranage1.webp" alt="Denim Jacket">
-      </div>
-      <div class="product-info">
-        <h3>Denim Jacket</h3>
-        <p>Unisex</p>
-        <p class="price">$59.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 4 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/col3i2.webp" alt="Black Slim-Fit Jeans">
-      </div>
-      <div class="product-info">
-        <h3>Black Slim-Fit Jeans</h3>
-        <p>Men's Wear</p>
-        <p class="price">$39.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 5 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/col3i1.jpg" alt="Cozy Knit Sweater">
-      </div>
-      <div class="product-info">
-        <h3>Cozy Knit Sweater</h3>
-        <p>Women's Wear</p>
-        <p class="price">$54.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 6 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/col3i5.webp" alt="Casual Sneakers">
-      </div>
-      <div class="product-info">
-        <h3>Casual Sneakers</h3>
-        <p>Footwear</p>
-        <p class="price">$64.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 7 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/img5.jpg" alt="Casual Sneakers">
-      </div>
-      <div class="product-info">
-        <h3>Casual Sneakers</h3>
-        <p>Footwear</p>
-        <p class="price">$64.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 8 -->
-    <div class="product-card">
-      <div class="product-image">
-        <img src="images/img12.jpeg" alt="Casual Sneakers">
-      </div>
-      <div class="product-info">
-        <h3>Casual Sneakers</h3>
-        <p>Footwear</p>
-        <p class="price">$64.99</p>
-        <button class="add-btn">Add to Cart</button>
-      </div>
-    </div>
-
+  <?php endforeach; ?>
+  <?php if (!$arrivals): ?>
+    <p class="arrivals-empty">New products are on their way. Check back soon!</p>
+  <?php endif; ?>
   </div>
 
   <!---products button-->
@@ -397,8 +308,35 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <?php if (isset($_SESSION['welcome_name'])): ?>
+<!-- Welcome pop-up, shown once right after logging in -->
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <button type="button" class="welcome-close" aria-label="Close" data-close-welcome>&times;</button>
+    <div class="welcome-icon"><i class="fa fa-bag-shopping"></i></div>
+    <p class="welcome-kicker">You're signed in</p>
+    <h2 id="welcomeTitle">Welcome, <?= htmlspecialchars($_SESSION['welcome_name']) ?>!</h2>
+    <p class="welcome-text">Great to see you at Outfit Clothing. Explore the new arrivals and don't miss this week's special offers.</p>
+    <div class="welcome-actions">
+      <button type="button" class="welcome-primary" data-close-welcome>Start Shopping</button>
+      <a href="offers.php" class="welcome-secondary">See Offers</a>
+    </div>
+    <a href="profile.php" class="welcome-link">View my profile &amp; orders &rarr;</a>
+  </div>
+</div>
 <script>
-  alert("Welcome <?= $_SESSION['welcome_name']; ?>!");
+(function () {
+  const overlay = document.getElementById('welcomeOverlay');
+  const close = () => {
+    overlay.classList.add('closing');
+    setTimeout(() => overlay.remove(), 250);
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  overlay.addEventListener('click', e => { if (e.target === overlay || e.target.closest('[data-close-welcome]')) close(); });
+  document.addEventListener('keydown', onKey);
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  overlay.querySelector('.welcome-primary').focus();
+})();
 </script>
 <?php unset($_SESSION['welcome_name']); endif; ?>
 
