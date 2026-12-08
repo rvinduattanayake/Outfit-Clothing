@@ -127,7 +127,7 @@ if ($product) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= $product ? htmlspecialchars($product['name']) . ' | Outfit Clothing' : 'Product Not Found | Outfit Clothing' ?></title>
 
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
@@ -491,7 +491,7 @@ html[data-theme="dark"] .cart-link:hover {
   color: #111;
 }
 </style>
-  <script src="js/site.js?v=5"></script>
+  <script src="js/site.js?v=6"></script>
 </head>
 
 <body>
@@ -635,7 +635,7 @@ html[data-theme="dark"] .cart-link:hover {
 
 <!--  Footer section -->
 
- <footer class="footer">
+ <footer class="footer" id="footer">
     <div class="footer-container">
       <!-- Column 1: Social Media -->
       <div class="footer-column">
@@ -662,9 +662,9 @@ html[data-theme="dark"] .cart-link:hover {
         <h3>Useful Links</h3>
         <ul>
           <li><a href="ask_question.php">FAQs</a></li>
-          <li><a href="#">Return Policy</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="return_policy.html">Return Policy</a></li>
+          <li><a href="privacy_pol.html">Privacy Policy</a></li>
+          <li><a href="contactus.php">Contact Us</a></li>
         </ul>
       </div>
 

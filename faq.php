@@ -225,8 +225,8 @@ html[data-theme="dark"] .filters a.active,
 html[data-theme="dark"] .filters a:hover { background: #6a0dad; border-color: #6a0dad; color: #fff; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link href="css/admin-theme.css?v=5" rel="stylesheet" type="text/css">
-<script src="js/site.js?v=5"></script>
+<link href="css/admin-theme.css?v=6" rel="stylesheet" type="text/css">
+<script src="js/site.js?v=6"></script>
 </head>
 <body>
 
