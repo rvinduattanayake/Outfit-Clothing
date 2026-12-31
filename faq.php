@@ -272,7 +272,7 @@ html[data-theme="dark"] .filters a:hover { background: #6a0dad; border-color: #6
   </div>
   <?php endforeach; ?>
 
-  <a href="admin_dashboard.html" class="back-link">&larr; Back</a>
+  <a href="admin_dashboard.php" class="back-link">&larr; Back</a>
 </div>
 
 </body>

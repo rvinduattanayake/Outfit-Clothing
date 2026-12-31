@@ -1,11 +1,6 @@
 <?php
-session_start();
+require 'admin_auth.php';
 include 'db.php';
-
-if (!isset($_SESSION['admin'])) {
-  header("Location: login.php");
-  exit;
-}
 
 $result = $conn->query("
   SELECT orders.*, users.first_name
@@ -58,8 +53,27 @@ td {
   color:#fff;
   padding:6px 14px;
   border-radius:20px;
+  border:none;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.back-btn {
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 25px;
+  background:#444;
+  color:#fff;
+  border-radius:25px;
   text-decoration:none;
   font-weight:600;
+  transition:0.3s;
+}
+
+.back-btn:hover {
+  background:#000;
+  transform:translateY(-2px);
 }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -93,15 +107,17 @@ td {
   <td><strong>Rs.<?= $row['total'] ?></strong></td>
   <td><?= $row['order_date'] ?></td>
   <td>
-    <a class="delete" 
-       href="delete_order.php?id=<?= $row['id'] ?>"
-       onclick="return confirm('Delete this order?')">
-       Delete
-    </a>
+    <form method="POST" action="delete_orders.php" onsubmit="return confirm('Delete this order?')">
+      <?= csrf_field() ?>
+      <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
+      <button type="submit" class="delete">Delete</button>
+    </form>
   </td>
 </tr>
 <?php endwhile; ?>
 </table>
+
+<a href="admin_dashboard.php" class="back-btn">&larr; Back to Dashboard</a>
 
 </body>
 </html>

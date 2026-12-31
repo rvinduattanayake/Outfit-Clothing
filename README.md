@@ -26,7 +26,7 @@ A PHP + MySQL e-commerce web application for an online clothing store, built to 
 ├── productDetails.php            # Product detail view
 ├── cart.php, cart_process.php, order_process.php    # Cart & checkout
 ├── login.php, signup.php, logout.php, profile.php   # Authentication
-├── admin_dashboard.html, admin_orders.php, product_crud.php  # Admin tools
+├── admin_dashboard.php, admin_orders.php, product_crud.php  # Admin tools
 ├── faq.php, contactus.html, privacy_pol.html         # Info pages
 ├── db.php                        # Database connection
 ├── css/                          # Stylesheets
@@ -49,7 +49,12 @@ A PHP + MySQL e-commerce web application for an online clothing store, built to 
 2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
 3. Create a database named `outfit_clothing` in phpMyAdmin.
 4. Update database credentials if needed in `db.php` (defaults to XAMPP's `root` user with no password).
-5. Visit `http://localhost/Outfit-Clothing/` (or `Outfit _Clothing`, matching your folder name) in your browser.
+5. Set the admin password. This prints a new random password for the `admin` login:
+   ```bash
+   C:\xampp\php\php.exe reset_admin_password.php
+   ```
+   Log in with it, then change it on the admin profile page.
+6. Visit `http://localhost/Outfit-Clothing/` (or `Outfit _Clothing`, matching your folder name) in your browser.
 
 ## License
 

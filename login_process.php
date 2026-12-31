@@ -1,18 +1,23 @@
 <?php
 session_start();
 
-$conn = new mysqli("localhost", "root", "", "outfit_clothing");
-if ($conn->connect_error) {
-  die("Connection failed: " . $conn->connect_error);
-}
+include 'db.php';
 
 $email = $_POST['email'];
 $password = $_POST['password'];
 
 /* ---------- ADMIN LOGIN ---------- */
-if ($email === "admin" && $password === "admin") {
+$stmt = $conn->prepare("SELECT password FROM admins WHERE username = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$admin = $stmt->get_result()->fetch_assoc();
+
+if ($admin && password_verify($password, $admin['password'])) {
+  session_regenerate_id(true);
+  // Drop any customer login left in this browser so the shop shows the admin
+  unset($_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['user_email'], $_SESSION['welcome_name']);
   $_SESSION['admin'] = true;
-  header("Location: admin_dashboard.html");
+  header("Location: admin_dashboard.php");
   exit;
 }
 
@@ -26,6 +31,7 @@ if ($result->num_rows === 1) {
   $user = $result->fetch_assoc();
 
   if (password_verify($password, $user['password'])) {
+    unset($_SESSION['admin']);
     // Store user info in session
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_name'] = $user['first_name'];  // Add this line
