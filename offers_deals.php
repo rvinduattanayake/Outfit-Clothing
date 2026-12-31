@@ -1,13 +1,15 @@
 <?php
 /*
- * "More Deals" on the Offers page: every product the admin has given a discount
+ * Special offers on the Offers page: every product the admin has given a discount
  * (Manage Products > Discount %). Included by offers.php.
  */
 $deals = $conn->query("SELECT * FROM products WHERE discount > 0 ORDER BY discount DESC, name")->fetch_all(MYSQLI_ASSOC);
 ?>
-<?php if ($deals): ?>
 <section class="deals-section" id="deals">
-  <h2 class="offers-title">More Deals</h2>
+  <h2 class="offers-title">Special Offers!!</h2>
+  <?php if (!$deals): ?>
+  <p style="text-align:center">There are no offers right now. <a href="products.php">Browse all products</a></p>
+  <?php endif; ?>
   <div class="deals-grid">
   <?php foreach ($deals as $row): ?>
     <div class="deal-card has-discount" id="deal-<?= (int)$row['id'] ?>">
@@ -25,4 +27,3 @@ $deals = $conn->query("SELECT * FROM products WHERE discount > 0 ORDER BY discou
   <?php endforeach; ?>
   </div>
 </section>
-<?php endif; ?>

@@ -51,3 +51,14 @@ function discount_badge(array $row) {
     $d = product_discount($row);
     return $d > 0 ? '<span class="discount-badge">' . $d . '% OFF</span>' : '';
 }
+
+// Profile icon in the shop nav. The admin has no customer account, so is labelled "Admin".
+function profile_nav_link() {
+    if (isset($_SESSION['admin'])) {
+        return '<a href="profile.php" title="Admin profile" style="white-space:nowrap"><i class="fa fa-user-shield"></i> Admin</a>';
+    }
+    if (isset($_SESSION['user_id'])) {
+        return '<a href="profile.php" title="My profile"><i class="fa fa-user"></i></a>';
+    }
+    return '<a href="login.php" title="Log in"><i class="fa fa-user"></i></a>';
+}

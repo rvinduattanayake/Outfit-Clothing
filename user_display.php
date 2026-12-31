@@ -1,26 +1,22 @@
 <?php
+require 'admin_auth.php';
 include 'db.php';
+
+/* DELETE USER */
+if (isset($_POST['delete'])) {
+  require_csrf();
+  $id = (int)$_POST['delete'];
+  $conn->query("DELETE FROM users WHERE id = $id");
+
+  header("Location: user_display.php");
+  exit;
+}
 
 $result = $conn->query("
   SELECT id, first_name, last_name, gender, age, email
   FROM users
   ORDER BY id DESC
 ");
-
-
-/* DELETE USER */
-if (isset($_GET['delete'])) {
-  $id = $_GET['delete'];
-
-  // Delete user's cart first (optional but recommended)
-  $conn->query("DELETE FROM cart WHERE user_id = $id");
-
-  // Delete user
-  $conn->query("DELETE FROM users WHERE id = $id");
-
-  header("Location: user_display.php");
-  exit;
-}
 ?>
 
 <!DOCTYPE html>
@@ -86,8 +82,9 @@ th {
   <td><?= $row['age'] ?></td>
   <td><?= $row['email'] ?></td>
   <td>
-    <a href="user_display.php?delete=<?= $row['id'] ?>"
-   onclick="return confirm('Are you sure you want to delete this user?')"
+    <form method="POST" action="user_display.php" onsubmit="return confirm('Are you sure you want to delete this user?')">
+    <?= csrf_field() ?>
+    <button type="submit" name="delete" value="<?= (int)$row['id'] ?>"
    style="
      display: inline-block;
      padding: 8px 14px;
@@ -95,7 +92,8 @@ th {
      color: #fff;
      font-size: 14px;
      font-weight: 600;
-     text-decoration: none;
+     border: none;
+     cursor: pointer;
      border-radius: 6px;
      transition: all 0.3s ease;
      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
@@ -104,7 +102,8 @@ th {
    onmouseout="this.style.background='#dc3545'; this.style.transform='scale(1)';"
 >
    Remove
-</a>
+</button>
+    </form>
 
   </td>
 </tr>
@@ -112,7 +111,7 @@ th {
 
 </table>
 
-<a href="admin_dashboard.html" 
+<a href="admin_dashboard.php" 
    style="
        display: inline-block;
        padding: 12px 25px;

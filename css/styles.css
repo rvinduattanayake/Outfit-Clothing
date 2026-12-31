@@ -1554,9 +1554,9 @@ html[data-theme="dark"] .price-new {
   color: #ff6b66;
 }
 
-/* "More Deals" on offers.php: discounted products from the database */
+/* Special offers on offers.php: discounted products from the database */
 .deals-section {
-  padding: 20px 20px 70px;
+  padding: 110px 20px 70px;
   background-color: #f9f9f9;
 }
 

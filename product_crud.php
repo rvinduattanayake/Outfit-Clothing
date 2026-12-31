@@ -1,4 +1,5 @@
 <?php 
+require 'admin_auth.php';
 include 'db.php'; 
 $product = null;
 
@@ -163,6 +164,9 @@ img{
 .delete{
   background:#e53935;
   color:#fff;
+  border:none;
+  font-family:inherit;
+  cursor:pointer;
 }
 
 .action-link:hover{
@@ -264,16 +268,17 @@ while($row = $result->fetch_assoc()):
   <td><img src="images/<?= htmlspecialchars($row['image']) ?>" width="70"></td>
   <td>
     <a class="action-link edit" href="product_crud.php?id=<?= $row['id'] ?>">Edit</a>
-    <a class="action-link delete" href="product_process.php?delete=<?= $row['id'] ?>"
-       onclick="return confirm('Are you sure you want to DELETE this product?');">
-       Delete
-    </a>
+    <form method="POST" action="product_process.php" style="display:inline"
+          onsubmit="return confirm('Are you sure you want to DELETE this product?');">
+      <?= csrf_field() ?>
+      <button type="submit" name="delete" value="<?= (int)$row['id'] ?>" class="action-link delete">Delete</button>
+    </form>
   </td>
 </tr>
 <?php endwhile; ?>
 </table>
 
-<a href="admin_dashboard.html" class="back-btn">← Back to Dashboard</a>
+<a href="admin_dashboard.php" class="back-btn">← Back to Dashboard</a>
 
 <script>
 // Live preview of the discounted price

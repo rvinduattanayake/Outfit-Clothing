@@ -20,6 +20,12 @@ if ($faqCheck && $faqCheck->num_rows === 0) {
     $conn->query("ALTER TABLE faq ADD COLUMN user_id INT NULL AFTER id, ADD INDEX (user_id)");
 }
 
+// Admin login (hashed). Set the first password with reset_admin_password.php.
+$conn->query("CREATE TABLE IF NOT EXISTS admins (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(255) NOT NULL
+)");
+
 // Messages sent from the Contact Us page; the admin's reply shows in the sender's profile
 $conn->query("CREATE TABLE IF NOT EXISTS messages (
     id INT AUTO_INCREMENT PRIMARY KEY,

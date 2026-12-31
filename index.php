@@ -39,7 +39,7 @@ include 'db.php';
         <input type="text" placeholder="Search...">
         <i class="fa fa-search"></i>
       </div>
-      <a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>" title="<?= isset($_SESSION['user_id']) ? 'My profile' : 'Log in' ?>"><i class="fa fa-user"></i></a>
+      <?= profile_nav_link() ?>
       <a href="cart.php"><i class="fa fa-shopping-cart"></i></a>
     </div>
 

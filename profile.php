@@ -2,57 +2,72 @@
 session_start();
 include 'db.php';
 
-if (!isset($_SESSION['user_id'])) {
+// The admin login is not a row in the users table, so it gets its own profile view
+$isAdmin = isset($_SESSION['admin']);
+
+if (!$isAdmin && !isset($_SESSION['user_id'])) {
   header("Location: login.php");
   exit;
 }
 
-$user_id = (int)$_SESSION['user_id'];
-
-$stmt = $conn->prepare("SELECT first_name, last_name, email, gender, age FROM users WHERE id = ?");
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
-$user = $stmt->get_result()->fetch_assoc();
-
-if (!$user) {            // account no longer exists
-  session_destroy();
-  header("Location: login.php");
-  exit;
-}
-
-// Order history, newest first
-$stmt = $conn->prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY order_date DESC, id DESC");
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
-$orders = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-$orderTotal = array_sum(array_column($orders, 'total'));
-
-// Questions this user asked (older ones were saved without a user id, so match those by email)
-$stmt = $conn->prepare("SELECT * FROM faq WHERE user_id = ? OR (user_id IS NULL AND user_email = ?) ORDER BY created_at DESC, id DESC");
-$stmt->bind_param("is", $user_id, $user['email']);
-$stmt->execute();
-$questions = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-$answered = count(array_filter($questions, fn($q) => trim((string)$q['answer']) !== ''));
-
-// Messages sent from the Contact Us page (guest messages sent with the same email are included)
-$stmt = $conn->prepare("SELECT * FROM messages WHERE user_id = ? OR (user_id IS NULL AND email = ?) ORDER BY created_at DESC, id DESC");
-$stmt->bind_param("is", $user_id, $user['email']);
-$stmt->execute();
-$messages = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-$replied = count(array_filter($messages, fn($m) => trim((string)$m['reply']) !== ''));
-
-$initials = strtoupper(mb_substr($user['first_name'], 0, 1) . mb_substr($user['last_name'], 0, 1));
 $notice = null;
-if (($_GET['order'] ?? '') === 'success')   $notice = 'Thank you! Your order has been placed. You can see it in your order history below.';
-if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been sent. We\'ll show our answer here as soon as we reply.';
-if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sent. Our reply will appear under My Messages.";
+$error = null;
+if ($isAdmin) {
+  require 'admin_auth.php';
+  switch ($_GET['password'] ?? '') {
+    case 'changed':  $notice = 'Your password has been changed.'; break;
+    case 'wrong':    $error = 'Your current password is not correct.'; break;
+    case 'short':    $error = 'The new password must be at least 8 characters.'; break;
+    case 'mismatch': $error = 'The new passwords do not match.'; break;
+    case 'failed':   $error = 'The password could not be saved. Please try again.'; break;
+  }
+} else {
+  $user_id = (int)$_SESSION['user_id'];
+
+  $stmt = $conn->prepare("SELECT first_name, last_name, email, gender, age FROM users WHERE id = ?");
+  $stmt->bind_param("i", $user_id);
+  $stmt->execute();
+  $user = $stmt->get_result()->fetch_assoc();
+
+  if (!$user) {            // account no longer exists
+    session_destroy();
+    header("Location: login.php");
+    exit;
+  }
+
+  // Order history, newest first
+  $stmt = $conn->prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY order_date DESC, id DESC");
+  $stmt->bind_param("i", $user_id);
+  $stmt->execute();
+  $orders = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $orderTotal = array_sum(array_column($orders, 'total'));
+
+  // Questions this user asked (older ones were saved without a user id, so match those by email)
+  $stmt = $conn->prepare("SELECT * FROM faq WHERE user_id = ? OR (user_id IS NULL AND user_email = ?) ORDER BY created_at DESC, id DESC");
+  $stmt->bind_param("is", $user_id, $user['email']);
+  $stmt->execute();
+  $questions = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $answered = count(array_filter($questions, fn($q) => trim((string)$q['answer']) !== ''));
+
+  // Messages sent from the Contact Us page (guest messages sent with the same email are included)
+  $stmt = $conn->prepare("SELECT * FROM messages WHERE user_id = ? OR (user_id IS NULL AND email = ?) ORDER BY created_at DESC, id DESC");
+  $stmt->bind_param("is", $user_id, $user['email']);
+  $stmt->execute();
+  $messages = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $replied = count(array_filter($messages, fn($m) => trim((string)$m['reply']) !== ''));
+
+  $initials = strtoupper(mb_substr($user['first_name'], 0, 1) . mb_substr($user['last_name'], 0, 1));
+  if (($_GET['order'] ?? '') === 'success')   $notice = 'Thank you! Your order has been placed. You can see it in your order history below.';
+  if (($_GET['question'] ?? '') === 'sent')   $notice = 'Your question has been sent. We\'ll show our answer here as soon as we reply.';
+  if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sent. Our reply will appear under My Messages.";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile | Outfit Clothing</title>
+  <title><?= $isAdmin ? 'Admin Profile' : 'My Profile' ?> | Outfit Clothing</title>
   <link href="css/styles.css?v=6" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
@@ -329,7 +344,31 @@ if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sen
       .profile-actions { margin-left: 0; }
     }
 
+    .notice.error { background: #fdecea; color: #b3261e; }
+
+    .password-form {
+      display: grid;
+      gap: 16px;
+      max-width: 420px;
+      justify-items: start;
+    }
+
+    .password-form label { width: 100%; font-size: 14px; font-weight: 600; }
+
+    .password-form input[type="password"] {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 6px;
+      padding: 11px 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font: inherit;
+    }
+
     /* ---- Dark mode ---- */
+    html[data-theme="dark"] .notice.error { background: #3b1513; color: #fca5a5; }
+    html[data-theme="dark"] .password-form input[type="password"] { background: #262626; color: #e4e4e7; border-color: #3f3f46; }
     html[data-theme="dark"] body { background: #121212; }
     html[data-theme="dark"] .panel { background: #1e1e1e; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
     html[data-theme="dark"] .profile-head .email,
@@ -377,7 +416,7 @@ if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sen
         <input type="text" placeholder="Search...">
         <i class="fa fa-search"></i>
       </div>
-      <a href="<?= isset($_SESSION['user_id']) ? 'profile.php' : 'login.php' ?>" title="<?= isset($_SESSION['user_id']) ? 'My profile' : 'Log in' ?>"><i class="fa fa-user"></i></a>
+      <?= profile_nav_link() ?>
       <a href="cart.php"><i class="fa fa-shopping-cart"></i></a>
     </div>
 
@@ -389,6 +428,41 @@ if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sen
   <?php if ($notice): ?>
   <div class="notice"><i class="fa fa-circle-check"></i> <?= htmlspecialchars($notice) ?></div>
   <?php endif; ?>
+
+  <?php if ($error): ?>
+  <div class="notice error"><i class="fa fa-circle-exclamation"></i> <?= htmlspecialchars($error) ?></div>
+  <?php endif; ?>
+
+  <?php if ($isAdmin): ?>
+  <!-- Admin profile -->
+  <section class="panel">
+    <div class="profile-head">
+      <div class="avatar"><i class="fa fa-user-shield"></i></div>
+      <div>
+        <h1>Admin</h1>
+        <div class="email">Store administrator</div>
+      </div>
+      <div class="profile-actions">
+        <a href="admin_dashboard.php" class="pbtn pbtn-primary"><i class="fa fa-gauge"></i> Admin Dashboard</a>
+        <a href="index.php" class="pbtn pbtn-outline"><i class="fa fa-store"></i> View Store</a>
+        <form action="logout.php" method="POST" style="margin:0">
+          <button type="submit" class="pbtn pbtn-danger"><i class="fa fa-right-from-bracket"></i> Logout</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="password">
+    <h2><i class="fa fa-key"></i> Change Password</h2>
+    <form action="admin_password.php" method="POST" class="password-form">
+      <?= csrf_field() ?>
+      <label>Current password <input type="password" name="current" autocomplete="current-password" required></label>
+      <label>New password (at least 8 characters) <input type="password" name="new" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm new password <input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit" class="pbtn pbtn-primary">Change Password</button>
+    </form>
+  </section>
+  <?php else: ?>
 
   <!-- Profile -->
   <section class="panel">
@@ -518,6 +592,8 @@ if (($_GET['message'] ?? '') === 'sent')    $notice = "Your message has been sen
       <?php endforeach; ?>
     <?php endif; ?>
   </section>
+
+  <?php endif; ?>
 
 </main>
 

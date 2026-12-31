@@ -1,4 +1,5 @@
 <?php
+require 'admin_auth.php';
 include 'db.php';
 
 /* ================= ADD PRODUCT ================= */
@@ -80,9 +81,10 @@ if (isset($_POST['update'])) {
 }
 
 /* ================= DELETE PRODUCT ================= */
-if (isset($_GET['delete'])) {
+if (isset($_POST['delete'])) {
+  require_csrf();
 
-  $id = intval($_GET['delete']);
+  $id = intval($_POST['delete']);
   $conn->query("DELETE FROM products WHERE id=$id");
 
   header("Location: product_crud.php");
