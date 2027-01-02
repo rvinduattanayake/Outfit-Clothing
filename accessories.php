@@ -8,7 +8,7 @@ session_start();
 <head>
 <meta charset="UTF-8">
 
-<link href="css/styles.css?v=6" rel="stylesheet" type="text/css">
+<link href="css/styles.css?v=8" rel="stylesheet" type="text/css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">	
 

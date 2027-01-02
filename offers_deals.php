@@ -14,7 +14,7 @@ $deals = $conn->query("SELECT * FROM products WHERE discount > 0 ORDER BY discou
   <?php foreach ($deals as $row): ?>
     <div class="deal-card has-discount" id="deal-<?= (int)$row['id'] ?>">
       <?= discount_badge($row) ?>
-      <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>">
+      <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>"<?= $row['category'] !== 'accessories' ? ' class="face-photo"' : '' ?>>
       <div class="deal-body">
         <span class="deal-category"><?= htmlspecialchars(ucfirst($row['category'])) ?></span>
         <h3><?= htmlspecialchars($row['name']) ?></h3>

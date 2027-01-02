@@ -127,7 +127,7 @@ if ($product) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= $product ? htmlspecialchars($product['name']) . ' | Outfit Clothing' : 'Product Not Found | Outfit Clothing' ?></title>
 
-<link rel="stylesheet" href="css/styles.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=8">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
@@ -620,7 +620,7 @@ html[data-theme="dark"] .cart-link:hover {
     <?php foreach ($related as $row): ?>
     <a class="related-card<?= product_discount($row) ? ' has-discount' : '' ?>" href="productDetails.php?id=<?= (int)$row['id'] ?>">
       <?= discount_badge($row) ?>
-      <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>" loading="lazy">
+      <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>"<?= $row['category'] !== 'accessories' ? ' class="face-photo"' : '' ?> loading="lazy">
       <div class="related-info">
         <h4><?= htmlspecialchars($row['name']) ?></h4>
         <?= price_html($row) ?>

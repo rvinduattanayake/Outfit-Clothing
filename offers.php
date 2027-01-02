@@ -8,7 +8,7 @@ include 'db.php';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Special Offers | Outfit Clothing</title>
-  <link href="css/styles.css?v=6" rel="stylesheet" type="text/css">	
+  <link href="css/styles.css?v=8" rel="stylesheet" type="text/css">	
 
 
   <!-- Font Awesome for Icons -->

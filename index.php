@@ -8,7 +8,7 @@ include 'db.php';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clothing Store</title>
-  <link href="css/styles.css?v=6" rel="stylesheet" type="text/css">	
+  <link href="css/styles.css?v=8" rel="stylesheet" type="text/css">	
 
 
   <!-- Font Awesome for Icons -->
@@ -63,7 +63,7 @@ include 'db.php';
     <div class="categories-container">
 
       <div class="category-card">
-        <img src="images/men1.jpg" alt="Men's Collection">
+        <img src="images/men1.jpg" alt="Men's Collection" class="face-photo">
         <div class="category-info">Men</div>
       </div>
 
@@ -172,7 +172,7 @@ include 'db.php';
     <div class="product-card<?= product_discount($row) ? ' has-discount' : '' ?>">
       <?= discount_badge($row) ?>
       <div class="product-image">
-        <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>" loading="lazy">
+        <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>"<?= $row['category'] !== 'accessories' ? ' class="face-photo"' : '' ?> loading="lazy">
       </div>
       <div class="product-info">
         <h3><?= htmlspecialchars($row['name']) ?></h3>

@@ -1084,6 +1084,7 @@ body {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top;
     }
 
     /* Buttons */
@@ -1585,7 +1586,7 @@ html[data-theme="dark"] .price-new {
 
 .deal-card img {
   width: 100%;
-  height: 240px;
+  height: 320px;
   object-fit: cover;
 }
 
@@ -1855,4 +1856,9 @@ html[data-theme="dark"] .welcome-secondary:hover {
 
 html[data-theme="dark"] .welcome-link {
   color: #b98cf0;
+}
+
+/* Photos of people: crop from the bottom so faces stay visible */
+img.face-photo {
+  object-position: top;
 }

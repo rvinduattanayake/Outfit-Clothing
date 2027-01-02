@@ -8,7 +8,7 @@ session_start();
 <head>
 <meta charset="UTF-8">
 
-<link href="css/styles.css?v=6" rel="stylesheet" type="text/css">
+<link href="css/styles.css?v=8" rel="stylesheet" type="text/css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">	
 
@@ -47,7 +47,7 @@ h2 {
 
 .card img {
   width: 100%;
-  height: 250px;
+  height: 380px;
   object-fit: cover;
 }
 
@@ -152,7 +152,7 @@ while($row = $result->fetch_assoc()):
 ?>
   <div class="card<?= product_discount($row) ? ' has-discount' : '' ?>">
     <?= discount_badge($row) ?>
-    <img src="images/<?= $row['image'] ?>" alt="<?= $row['name'] ?>">
+    <img src="images/<?= $row['image'] ?>" alt="<?= $row['name'] ?>" class="face-photo">
     <div class="card-body">
       <h3><?= $row['name'] ?></h3>
       <p><?= $row['description'] ?></p>
