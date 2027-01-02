@@ -8,7 +8,7 @@ session_start();
 <head>
   <meta charset="UTF-8">
   <title>Search Results</title>
-  <link href="css/styles.css?v=6" rel="stylesheet" type="text/css">
+  <link href="css/styles.css?v=8" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
@@ -52,7 +52,7 @@ session_start();
 
     .product img {
       width: 100%;
-      height: 220px;
+      height: 320px;
       object-fit: cover;
     }
 
@@ -322,7 +322,7 @@ $totalFound = count($results) + count($offerResults);
 <?php foreach ($results as $row): ?>
   <div class="product<?= product_discount($row) ? ' has-discount' : '' ?>">
     <?= discount_badge($row) ?>
-    <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>">
+    <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>"<?= $row['category'] !== 'accessories' ? ' class="face-photo"' : '' ?>>
     <div class="product-content">
       <h2><?= htmlspecialchars($row['name']) ?></h2>
       <p><?= htmlspecialchars($row['description']) ?></p>

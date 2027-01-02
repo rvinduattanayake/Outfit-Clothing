@@ -176,7 +176,6 @@ img{
 /* ===== BACK BUTTON ===== */
 .back-btn{
   display:inline-block;
-  margin-top:20px;
   padding:12px 25px;
   background:#444;
   color:#fff;
@@ -197,6 +196,8 @@ img{
 </head>
 
 <body>
+
+<a href="admin_dashboard.php" class="back-btn">&larr; Back to Dashboard</a>
 
 <h2>Manage Products</h2>
 
@@ -277,8 +278,6 @@ while($row = $result->fetch_assoc()):
 </tr>
 <?php endwhile; ?>
 </table>
-
-<a href="admin_dashboard.php" class="back-btn">← Back to Dashboard</a>
 
 <script>
 // Live preview of the discounted price
